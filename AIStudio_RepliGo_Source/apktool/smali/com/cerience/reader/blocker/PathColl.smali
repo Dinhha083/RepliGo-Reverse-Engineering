@@ -728,3 +728,48 @@
     .line 120
     return-void
 .end method
+
+.method public copyForReflow()Lcom/cerience/reader/blocker/PathColl;
+    .locals 8
+    new-instance v0, Ljava/util/Vector;
+    invoke-direct {v0}, Ljava/util/Vector;-><init>()V
+    iget-object v1, p0, Lcom/cerience/reader/blocker/PathColl;->pathObjs:Ljava/util/Vector;
+    invoke-virtual {v1}, Ljava/util/Vector;->size()I
+    move-result v2
+    const/4 v3, 0x0
+:copy_loop
+    if-ge v3, v2, :copy_done
+    invoke-virtual {v1, v3}, Ljava/util/Vector;->elementAt(I)Ljava/lang/Object;
+    move-result-object v4
+    check-cast v4, Lcom/cerience/reader/render/PathObj;
+    invoke-virtual {v4}, Lcom/cerience/reader/render/PathObj;->copyForReflow()Lcom/cerience/reader/render/PathObj;
+    move-result-object v4
+    invoke-virtual {v0, v4}, Ljava/util/Vector;->addElement(Ljava/lang/Object;)V
+    add-int/lit8 v3, v3, 0x1
+    goto :copy_loop
+:copy_done
+    new-instance v5, Lcom/cerience/reader/blocker/PathColl;
+    iget-boolean v6, p0, Lcom/cerience/reader/blocker/PathColl;->bHorLine:Z
+    iget-boolean v7, p0, Lcom/cerience/reader/blocker/PathColl;->bVertLine:Z
+    iget v4, p0, Lcom/cerience/reader/blocker/PathColl;->layer:I
+    invoke-direct {v5, v0, v6, v7, v4}, Lcom/cerience/reader/blocker/PathColl;-><init>(Ljava/util/Vector;ZZI)V
+    iget v4, p0, Lcom/cerience/reader/blocker/PathColl;->xBegin:I
+    iput v4, v5, Lcom/cerience/reader/blocker/PathColl;->xBegin:I
+    iget v4, p0, Lcom/cerience/reader/blocker/PathColl;->xEnd:I
+    iput v4, v5, Lcom/cerience/reader/blocker/PathColl;->xEnd:I
+    iget v4, p0, Lcom/cerience/reader/blocker/PathColl;->yBegin:I
+    iput v4, v5, Lcom/cerience/reader/blocker/PathColl;->yBegin:I
+    iget v4, p0, Lcom/cerience/reader/blocker/PathColl;->yEnd:I
+    iput v4, v5, Lcom/cerience/reader/blocker/PathColl;->yEnd:I
+    iget v4, p0, Lcom/cerience/reader/blocker/PathColl;->width:I
+    iput v4, v5, Lcom/cerience/reader/blocker/PathColl;->width:I
+    iget v4, p0, Lcom/cerience/reader/blocker/PathColl;->height:I
+    iput v4, v5, Lcom/cerience/reader/blocker/PathColl;->height:I
+    iget v4, p0, Lcom/cerience/reader/blocker/PathColl;->area:I
+    iput v4, v5, Lcom/cerience/reader/blocker/PathColl;->area:I
+    iget-boolean v4, p0, Lcom/cerience/reader/blocker/PathColl;->bFilled:Z
+    iput-boolean v4, v5, Lcom/cerience/reader/blocker/PathColl;->bFilled:Z
+    iget-boolean v4, p0, Lcom/cerience/reader/blocker/PathColl;->bInBlock:Z
+    iput-boolean v4, v5, Lcom/cerience/reader/blocker/PathColl;->bInBlock:Z
+    return-object v5
+.end method
