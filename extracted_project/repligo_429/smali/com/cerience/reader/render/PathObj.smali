@@ -1514,6 +1514,25 @@
     iget-short v5, p0, Lcom/cerience/reader/render/PathObj;->pathFlags:S
     iget-short v6, p0, Lcom/cerience/reader/render/PathObj;->numSegments:S
     iget-object v8, p0, Lcom/cerience/reader/render/PathObj;->userClipPaths:[Landroid/graphics/Path;
+    if-eqz v8, :clip_paths_done
+    array-length v10, v8
+    new-array v11, v10, [Landroid/graphics/Path;
+    const/4 v10, 0x0
+:clip_path_loop
+    array-length v2, v8
+    if-ge v10, v2, :clip_path_copied
+    aget-object v2, v8, v10
+    if-eqz v2, :clip_path_next
+    new-instance v3, Landroid/graphics/Path;
+    invoke-direct {v3, v2}, Landroid/graphics/Path;-><init>(Landroid/graphics/Path;)V
+    aput-object v3, v11, v10
+    goto :clip_path_next
+:clip_path_next
+    add-int/lit8 v10, v10, 0x1
+    goto :clip_path_loop
+:clip_path_copied
+    move-object v8, v11
+:clip_paths_done
     new-instance v0, Lcom/cerience/reader/render/PathObj;
     invoke-direct/range {v0 .. v9}, Lcom/cerience/reader/render/PathObj;-><init>(Lcom/cerience/reader/render/XYRect;IFLandroid/graphics/Path;IILcom/cerience/reader/render/XYRect;[Landroid/graphics/Path;Ljava/util/Vector;)V
     iget-object v10, p0, Lcom/cerience/reader/render/PathObj;->extraParms:Lcom/cerience/reader/render/RenderObj$ExtraParms;
