@@ -1476,3 +1476,49 @@
     .line 68
     return-void
 .end method
+
+.method public copyForReflow()Lcom/cerience/reader/render/PathObj;
+    .locals 12
+
+    const/4 v9, 0x0
+
+    iget-object v1, p0, Lcom/cerience/reader/render/PathObj;->userBBox:Lcom/cerience/reader/render/XYRect;
+    if-eqz v1, :bbox_null
+    new-instance v10, Lcom/cerience/reader/render/XYRect;
+    invoke-direct {v10, v1}, Lcom/cerience/reader/render/XYRect;-><init>(Lcom/cerience/reader/render/XYRect;)V
+    move-object v1, v10
+    goto :bbox_done
+:bbox_null
+    move-object v1, v9
+:bbox_done
+    iget-object v7, p0, Lcom/cerience/reader/render/PathObj;->userClipBox:Lcom/cerience/reader/render/XYRect;
+    if-eqz v7, :clipbox_null
+    new-instance v10, Lcom/cerience/reader/render/XYRect;
+    invoke-direct {v10, v7}, Lcom/cerience/reader/render/XYRect;-><init>(Lcom/cerience/reader/render/XYRect;)V
+    move-object v7, v10
+    goto :clipbox_done
+:clipbox_null
+    move-object v7, v9
+:clipbox_done
+    iget-object v4, p0, Lcom/cerience/reader/render/PathObj;->userPath:Landroid/graphics/Path;
+    if-eqz v4, :path_null
+    new-instance v10, Landroid/graphics/Path;
+    invoke-direct {v10, v4}, Landroid/graphics/Path;-><init>(Landroid/graphics/Path;)V
+    move-object v4, v10
+    goto :path_done
+:path_null
+    move-object v4, v9
+:path_done
+    iget v2, p0, Lcom/cerience/reader/render/PathObj;->color:I
+    iget v3, p0, Lcom/cerience/reader/render/PathObj;->userLineWidth:F
+    iget-short v5, p0, Lcom/cerience/reader/render/PathObj;->pathFlags:S
+    iget-short v6, p0, Lcom/cerience/reader/render/PathObj;->numSegments:S
+    iget-object v8, p0, Lcom/cerience/reader/render/PathObj;->userClipPaths:[Landroid/graphics/Path;
+    new-instance v0, Lcom/cerience/reader/render/PathObj;
+    invoke-direct/range {v0 .. v9}, Lcom/cerience/reader/render/PathObj;-><init>(Lcom/cerience/reader/render/XYRect;IFLandroid/graphics/Path;IILcom/cerience/reader/render/XYRect;[Landroid/graphics/Path;Ljava/util/Vector;)V
+    iget-object v10, p0, Lcom/cerience/reader/render/PathObj;->extraParms:Lcom/cerience/reader/render/RenderObj$ExtraParms;
+    iput-object v10, v0, Lcom/cerience/reader/render/PathObj;->extraParms:Lcom/cerience/reader/render/RenderObj$ExtraParms;
+    iget v10, p0, Lcom/cerience/reader/render/PathObj;->miterLimit:F
+    iput v10, v0, Lcom/cerience/reader/render/PathObj;->miterLimit:F
+    return-object v0
+.end method
