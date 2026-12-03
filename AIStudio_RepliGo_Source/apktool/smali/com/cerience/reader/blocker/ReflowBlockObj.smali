@@ -100,15 +100,15 @@
 .end method
 
 .method public AddPathColl(Lcom/cerience/reader/blocker/PathColl;)V
-    .locals 1
+    .locals 2
     .param p1, "pathColl"    # Lcom/cerience/reader/blocker/PathColl;
 
     .prologue
     .line 74
+    invoke-virtual {p1}, Lcom/cerience/reader/blocker/PathColl;->copyForReflow()Lcom/cerience/reader/blocker/PathColl;
+    move-result-object v1
     iget-object v0, p0, Lcom/cerience/reader/blocker/ReflowBlockObj;->objs:Ljava/util/Vector;
-
-    invoke-virtual {v0, p1}, Ljava/util/Vector;->addElement(Ljava/lang/Object;)V
-
+    invoke-virtual {v0, v1}, Ljava/util/Vector;->addElement(Ljava/lang/Object;)V
     .line 75
     return-void
 .end method
