@@ -1478,7 +1478,7 @@
 .end method
 
 .method public copyForReflow()Lcom/cerience/reader/render/PathObj;
-    .locals 12
+    .locals 14
 
     const/4 v9, 0x0
 
@@ -1509,8 +1509,8 @@
 :path_null
     move-object v4, v9
 :path_done
-    iget v2, p0, Lcom/cerience/reader/render/PathObj;->color:I
-    iget v3, p0, Lcom/cerience/reader/render/PathObj;->userLineWidth:F
+    iget v12, p0, Lcom/cerience/reader/render/PathObj;->color:I
+    iget v13, p0, Lcom/cerience/reader/render/PathObj;->userLineWidth:F
     iget-short v5, p0, Lcom/cerience/reader/render/PathObj;->pathFlags:S
     iget-short v6, p0, Lcom/cerience/reader/render/PathObj;->numSegments:S
     iget-object v8, p0, Lcom/cerience/reader/render/PathObj;->userClipPaths:[Landroid/graphics/Path;
@@ -1533,6 +1533,8 @@
 :clip_path_copied
     move-object v8, v11
 :clip_paths_done
+    move v2, v12
+    move v3, v13
     new-instance v0, Lcom/cerience/reader/render/PathObj;
     invoke-direct/range {v0 .. v9}, Lcom/cerience/reader/render/PathObj;-><init>(Lcom/cerience/reader/render/XYRect;IFLandroid/graphics/Path;IILcom/cerience/reader/render/XYRect;[Landroid/graphics/Path;Ljava/util/Vector;)V
     iget-object v10, p0, Lcom/cerience/reader/render/PathObj;->extraParms:Lcom/cerience/reader/render/RenderObj$ExtraParms;
