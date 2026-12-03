@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="@dimen/cer_text_size_medium" android:gravity="left|center" android:id="@id/cer_name_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12.0dp" android:text="@string/cer_name_label" />
+    <EditText android:textSize="@dimen/cer_text_size_medium" android:gravity="left|center" android:id="@id/cer_rename_edit" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="12.0dp" android:layout_marginRight="12.0dp" android:minEms="8" android:scrollHorizontally="true" android:singleLine="true" android:capitalize="none" android:autoText="false" />
+    <TextView android:textSize="@dimen/cer_text_size_medium" android:gravity="left|center" android:id="@id/cer_folder_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12.0dp" android:text="@string/cer_folder_label" />
+    <Button android:textSize="@dimen/cer_text_size_medium" android:ellipsize="marquee" android:gravity="left|center" android:id="@id/cer_path_btn" android:background="@drawable/cer_selector_spinner" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="12.0dp" android:layout_marginRight="12.0dp" android:singleLine="true" />
+</LinearLayout>

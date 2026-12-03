@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="@dimen/cer_text_size_medium" android:gravity="left|center" android:id="@id/cer_name_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cer_name_label" />
+    <EditText android:textSize="@dimen/cer_text_size_medium" android:gravity="left|center" android:id="@id/cer_rename_edit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minEms="8" android:scrollHorizontally="true" android:capitalize="none" android:autoText="false" />
+</LinearLayout>

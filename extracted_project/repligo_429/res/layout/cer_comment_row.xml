@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:padding="6.0dp" android:layout_width="match_parent" android:layout_height="?android:listPreferredItemHeight"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/cer_icon" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="6.0dp" android:layout_alignParentTop="true" />
+    <TextView android:textStyle="bold" android:textColor="@color/cer_list_colorful" android:ellipsize="marquee" android:id="@id/cer_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:layout_toRightOf="@id/cer_icon" android:layout_alignParentTop="true" android:layout_alignParentRight="true" />
+    <TextView android:textColor="@color/cer_text_popup" android:id="@id/cer_details" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_toRightOf="@id/cer_icon" android:layout_below="@id/cer_title" android:layout_alignParentRight="true" android:layout_alignParentBottom="true" />
+</RelativeLayout>
