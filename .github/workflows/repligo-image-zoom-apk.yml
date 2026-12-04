@@ -58,21 +58,21 @@ jobs:
             -alias repligo-debug -keyalg RSA -keysize 2048 -validity 10000 \
             -dname "CN=RepliGo Debug,O=RepliGo,C=VN"
           "$BT/zipalign" -f -p 4 \
-            output/RepliGo-Reader-4.2.9-image-zoom-unsigned.apk \
+            output/RepliGo-Reader-4.2.9-reflow-image-table-unsigned.apk \
             output/RepliGo-Reader-4.2.9-reflow-image-table-aligned.apk
           "$BT/apksigner" sign \
             --ks output/repligo-debug.keystore \
             --ks-key-alias repligo-debug \
             --ks-pass pass:android --key-pass pass:android \
             --out output/RepliGo-Reader-4.2.9-reflow-image-table.apk \
-            output/RepliGo-Reader-4.2.9-image-zoom-aligned.apk
-          "$BT/apksigner" verify --verbose --print-certs output/RepliGo-Reader-4.2.9-image-zoom.apk
-          sha256sum output/RepliGo-Reader-4.2.9-image-zoom.apk
+            output/RepliGo-Reader-4.2.9-reflow-image-table-aligned.apk
+          "$BT/apksigner" verify --verbose --print-certs output/RepliGo-Reader-4.2.9-reflow-image-table.apk
+          sha256sum output/RepliGo-Reader-4.2.9-reflow-image-table.apk
 
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
           name: repligo-reflow-image-table-apk
-          path: output/RepliGo-Reader-4.2.9-image-zoom.apk
+          path: output/RepliGo-Reader-4.2.9-reflow-image-table.apk
           if-no-files-found: error
           retention-days: 30
