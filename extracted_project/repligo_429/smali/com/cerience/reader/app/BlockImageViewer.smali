@@ -198,7 +198,7 @@
     iget-object v1, v0, Lcom/cerience/reader/blocker/BlockObj;->objs:Ljava/util/Vector;
     invoke-virtual {v1}, Ljava/util/Vector;->isEmpty()Z
     move-result v1
-    if-nez v1, :reflow_viewer_fail
+    if-eqz v1, :reflow_viewer_fail
     invoke-static {p0, p1, v0, p3}, Lcom/cerience/reader/app/BlockImageViewer;->show(Landroid/content/Context;Lcom/cerience/reader/pdf/CpdfRender;Lcom/cerience/reader/blocker/BlockObj;I)Z
     move-result v1
     return v1
