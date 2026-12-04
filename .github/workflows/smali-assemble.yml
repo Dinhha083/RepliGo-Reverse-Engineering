@@ -45,9 +45,23 @@ jobs:
           java -jar apktool_3.0.3.jar b extracted_project/repligo_429 \
             -o build/RepliGo-Reader-4.2.9-unsigned.apk
 
+      - name: Sign APK with temporary debug key
+        shell: bash
+        run: |
+          keytool -genkeypair -v -keystore build/repligo-debug.keystore \\
+            -storepass android -keypass android -alias repligo-debug \\
+            -keyalg RSA -keysize 2048 -validity 10000 \\
+            -dname "CN=RepliGo Debug,O=Local Build,C=VN"
+          jarsigner -keystore build/repligo-debug.keystore \\
+            -storepass android -keypass android -digestalg SHA-256 \\
+            -sigalg SHA256withRSA \\
+            -signedjar build/RepliGo-Reader-4.2.9-debug-signed.apk \\
+            build/RepliGo-Reader-4.2.9-unsigned.apk repligo-debug
+          jarsigner -verify build/RepliGo-Reader-4.2.9-debug-signed.apk
+
       - name: Publish build output
         uses: actions/upload-artifact@v4
         with:
-          name: repligo-reader-4.2.9-unsigned
-          path: build/RepliGo-Reader-4.2.9-unsigned.apk
+          name: repligo-reader-4.2.9-debug-signed
+          path: build/RepliGo-Reader-4.2.9-debug-signed.apk
           if-no-files-found: error
