@@ -1931,6 +1931,79 @@
 
     .line 5439
     :cond_1
+    # Single tap on a detected graphic/table opens its native zoom-to-block view.
+    # Block type 2 = graphic/image; block type 3 = table.
+    move-object/from16 v0, p0
+
+    iget-object v12, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
+
+    invoke-static {v12}, Lcom/cerience/reader/app/RenderView;->access$0(Lcom/cerience/reader/app/RenderView;)Lcom/cerience/reader/app/RenderState;
+
+    move-result-object v13
+
+    iget-object v14, v13, Lcom/cerience/reader/app/RenderState;->rc:Lcom/cerience/reader/render/RenderContext;
+
+    new-instance v15, Lcom/cerience/reader/render/XYPoint;
+
+    invoke-virtual/range {p1 .. p1}, Landroid/view/MotionEvent;->getX()F
+
+    move-result v0
+
+    float-to-int v0, v0
+
+    invoke-virtual/range {p1 .. p1}, Landroid/view/MotionEvent;->getY()F
+
+    move-result v1
+
+    float-to-int v1, v1
+
+    invoke-direct {v15, v0, v1}, Lcom/cerience/reader/render/XYPoint;-><init>(II)V
+
+    invoke-virtual {v14, v15}, Lcom/cerience/reader/render/RenderContext;->getPageFromPoint(Lcom/cerience/reader/render/XYPoint;)I
+
+    move-result v2
+
+    if-ltz v2, :tap_zoom_skip
+
+    move-object/from16 v0, p0
+
+    iget-object v12, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
+
+    invoke-virtual {v12, v2, p1}, Lcom/cerience/reader/app/RenderView;->getPagePoint(ILandroid/view/MotionEvent;)Landroid/graphics/Point;
+
+    move-result-object v6
+
+    iget-object v14, v13, Lcom/cerience/reader/app/RenderState;->pdfRender:Lcom/cerience/reader/pdf/CpdfRender;
+
+    const/4 v0, 0x0
+
+    invoke-virtual {v14, v6, v0, v2}, Lcom/cerience/reader/pdf/CpdfRender;->getBlockObjFromPoint(Landroid/graphics/Point;ZI)Lcom/cerience/reader/blocker/BlockObj;
+
+    move-result-object v1
+
+    if-eqz v1, :tap_zoom_skip
+
+    iget v0, v1, Lcom/cerience/reader/blocker/BlockObj;->type:I
+
+    const/4 v3, 0x3
+
+    if-ne v0, v3, :tap_zoom_check_image
+
+    goto :tap_zoom_apply
+
+    :tap_zoom_check_image
+    const/4 v3, 0x2
+
+    if-ne v0, v3, :tap_zoom_skip
+
+    :tap_zoom_apply
+    invoke-virtual/range {p0 .. p1}, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->onDoubleTap(Landroid/view/MotionEvent;)Z
+
+    move-result v12
+
+    goto :goto_0
+
+    :tap_zoom_skip
     move-object/from16 v0, p0
 
     iget-boolean v12, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->singleTapUpHandledEvent:Z
