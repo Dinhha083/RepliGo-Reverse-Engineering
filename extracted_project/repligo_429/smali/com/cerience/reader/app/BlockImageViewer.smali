@@ -149,3 +149,62 @@
     const/4 v0, 0x0
     return v0
 .end method
+
+.method public static showReflow(Landroid/content/Context;Lcom/cerience/reader/pdf/CpdfRender;Lcom/cerience/reader/blocker/ReflowBlockObj;I)Z
+    .locals 10
+    .param p0, "context"    # Landroid/content/Context;
+    .param p1, "renderer"    # Lcom/cerience/reader/pdf/CpdfRender;
+    .param p2, "reflowBlock"    # Lcom/cerience/reader/blocker/ReflowBlockObj;
+    .param p3, "pageNum"    # I
+
+    # Rebuild a source-coordinate BlockObj from the original image/path collections.
+    new-instance v0, Lcom/cerience/reader/blocker/BlockObj;
+    const/4 v1, 0x0
+    const/4 v2, 0x0
+    const/4 v3, 0x0
+    const/4 v4, 0x0
+    const/4 v5, 0x0
+    const/4 v6, 0x0
+    iget v7, p2, Lcom/cerience/reader/blocker/ReflowBlockObj;->type:I
+    const/4 v8, 0x0
+    const/4 v9, 0x0
+    invoke-direct/range {v1 .. v9}, Lcom/cerience/reader/blocker/BlockObj;-><init>(IIIIIIIII)V
+    move-object v0, v1
+
+    iget-object v1, p2, Lcom/cerience/reader/blocker/ReflowBlockObj;->objs:Ljava/util/Vector;
+    if-eqz v1, :reflow_viewer_fail
+    invoke-virtual {v1}, Ljava/util/Vector;->elements()Ljava/util/Enumeration;
+    move-result-object v2
+    :reflow_viewer_loop
+    invoke-interface {v2}, Ljava/util/Enumeration;->hasMoreElements()Z
+    move-result v3
+    if-eqz v3, :reflow_viewer_check
+    invoke-interface {v2}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
+    move-result-object v4
+    instance-of v5, v4, Lcom/cerience/reader/blocker/ImageColl;
+    if-eqz v5, :reflow_viewer_path
+    check-cast v4, Lcom/cerience/reader/blocker/ImageColl;
+    invoke-virtual {v0, v4}, Lcom/cerience/reader/blocker/BlockObj;->AddImageColl(Lcom/cerience/reader/blocker/ImageColl;)V
+    goto :reflow_viewer_loop
+
+    :reflow_viewer_path
+    instance-of v5, v4, Lcom/cerience/reader/blocker/PathColl;
+    if-eqz v5, :reflow_viewer_loop
+    check-cast v4, Lcom/cerience/reader/blocker/PathColl;
+    invoke-virtual {v0, v4}, Lcom/cerience/reader/blocker/BlockObj;->AddPathColl(Lcom/cerience/reader/blocker/PathColl;)V
+    goto :reflow_viewer_loop
+
+    :reflow_viewer_check
+    iget-object v1, v0, Lcom/cerience/reader/blocker/BlockObj;->objs:Ljava/util/Vector;
+    invoke-virtual {v1}, Ljava/util/Vector;->isEmpty()Z
+    move-result v1
+    if-nez v1, :reflow_viewer_fail
+    invoke-static {p0, p1, v0, p3}, Lcom/cerience/reader/app/BlockImageViewer;->show(Landroid/content/Context;Lcom/cerience/reader/pdf/CpdfRender;Lcom/cerience/reader/blocker/BlockObj;I)Z
+    move-result v1
+    return v1
+
+    :reflow_viewer_fail
+    const/4 v1, 0x0
+    return v1
+.end method
+
