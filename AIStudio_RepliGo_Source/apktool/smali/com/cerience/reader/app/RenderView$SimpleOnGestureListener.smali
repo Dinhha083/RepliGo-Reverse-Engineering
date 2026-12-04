@@ -1999,11 +1999,71 @@
     if-ne v0, v3, :tap_zoom_skip
 
     :tap_zoom_apply
-    move-object/from16 v5, p0
+    # Build the selected block rectangle and zoom directly. Avoid invoking
+    # onDoubleTap(), whose decompiled body reads an uninitialized v4 register.
+    iget-object v7, v13, Lcom/cerience/reader/app/RenderState;->rc:Lcom/cerience/reader/render/RenderContext;
 
-    invoke-virtual {v5, v4}, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->onDoubleTap(Landroid/view/MotionEvent;)Z
+    iget v8, v7, Lcom/cerience/reader/render/RenderContext;->hUserDPI:I
 
-    move-result v12
+    div-int/lit8 v8, v8, 0x8
+
+    new-instance v9, Lcom/cerience/reader/render/XYRect;
+
+    iget v10, v1, Lcom/cerience/reader/blocker/BlockObj;->xBegin:I
+
+    sub-int/2addr v10, v8
+
+    iget v11, v1, Lcom/cerience/reader/blocker/BlockObj;->yBegin:I
+
+    sub-int/2addr v11, v8
+
+    iget v12, v1, Lcom/cerience/reader/blocker/BlockObj;->xEnd:I
+
+    iget v14, v1, Lcom/cerience/reader/blocker/BlockObj;->xBegin:I
+
+    sub-int/2addr v12, v14
+
+    mul-int/lit8 v14, v8, 0x2
+
+    add-int/2addr v12, v14
+
+    iget v14, v1, Lcom/cerience/reader/blocker/BlockObj;->yEnd:I
+
+    iget v15, v1, Lcom/cerience/reader/blocker/BlockObj;->yBegin:I
+
+    sub-int/2addr v14, v15
+
+    mul-int/lit8 v15, v8, 0x2
+
+    add-int/2addr v14, v15
+
+    invoke-direct {v9, v10, v11, v12, v14}, Lcom/cerience/reader/render/XYRect;-><init>(IIII)V
+
+    move-object/from16 v0, p0
+
+    iget-object v10, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
+
+    invoke-static {v10, v9}, Lcom/cerience/reader/app/RenderView;->access$9(Lcom/cerience/reader/app/RenderView;Lcom/cerience/reader/render/XYRect;)I
+
+    move-result v10
+
+    move-object/from16 v0, p0
+
+    iget-object v11, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
+
+    invoke-static {v11}, Lcom/cerience/reader/app/RenderView;->access$8(Lcom/cerience/reader/app/RenderView;)I
+
+    move-result v11
+
+    if-le v10, v11, :tap_zoom_skip
+
+    move-object/from16 v0, p0
+
+    iget-object v11, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
+
+    invoke-virtual {v11, v9}, Lcom/cerience/reader/app/RenderView;->performZoom(Lcom/cerience/reader/render/XYRect;)V
+
+    const/4 v12, 0x1
 
     goto :goto_0
 
