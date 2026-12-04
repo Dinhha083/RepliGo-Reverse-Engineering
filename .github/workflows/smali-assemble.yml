@@ -45,6 +45,19 @@ jobs:
           java -jar apktool_3.0.3.jar b extracted_project/repligo_429 \
             -o build/RepliGo-Reader-4.2.9-unsigned.apk
 
+      - name: Stage table reflow validation PDF
+        shell: bash
+        run: |
+          git show origin/main:pdftest.pdf > build/pdftest.pdf
+          test -s build/pdftest.pdf
+
+      - name: Publish table validation PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdftest-validation-input
+          path: build/pdftest.pdf
+          if-no-files-found: error
+
       - name: Sign APK with temporary debug key
         shell: bash
         run: |
