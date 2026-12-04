@@ -46,13 +46,15 @@
     const/4 v1, 0x0
     invoke-static {v1, v14}, Ljava/lang/Math;->max(II)I
     move-result v14
-    invoke-static {v1, v16}, Ljava/lang/Math;->max(II)I
+    move/from16 v2, v16
+    invoke-static {v1, v2}, Ljava/lang/Math;->max(II)I
     move-result v16
     move/from16 v1, v18
     invoke-static {v15, v1}, Ljava/lang/Math;->min(II)I
     move-result v15
     move/from16 v1, v19
-    invoke-static {v17, v1}, Ljava/lang/Math;->min(II)I
+    move/from16 v2, v17
+    invoke-static {v2, v1}, Ljava/lang/Math;->min(II)I
     move-result v17
 
     sub-int v20, v15, v14
@@ -60,9 +62,9 @@
     if-lez v20, :viewer_crop_done
     if-lez v21, :viewer_crop_done
     move v1, v14
-    move v2, v16
-    move v3, v20
-    move v4, v21
+    move/from16 v2, v16
+    move/from16 v3, v20
+    move/from16 v4, v21
     :try_start_crop
     invoke-static {v0, v1, v2, v3, v4}, Landroid/graphics/Bitmap;->createBitmap(Landroid/graphics/Bitmap;IIII)Landroid/graphics/Bitmap;
     move-result-object v0
