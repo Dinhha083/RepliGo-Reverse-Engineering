@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - table-cell-reflow-work
+      - ai/table-cell-reflow-fix
     paths:
       - "AIStudio_RepliGo_Source/apktool/smali/**"
       - "extracted_project/repligo_429/smali/**"
@@ -20,7 +21,7 @@ jobs:
       - name: Checkout project branch
         uses: actions/checkout@v4
         with:
-          ref: table-cell-reflow-work
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
 
       - name: Set up Java
