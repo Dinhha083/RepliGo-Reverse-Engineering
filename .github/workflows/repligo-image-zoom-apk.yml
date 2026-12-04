@@ -44,12 +44,13 @@ jobs:
 
       - name: Set up Android SDK build tools
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'build-tools;35.0.0'
 
       - name: Align and sign APK
         shell: bash
         run: |
           set -euo pipefail
-          sdkmanager "build-tools;35.0.0"
           BT="$ANDROID_HOME/build-tools/35.0.0"
           keytool -genkeypair -v \
             -keystore output/repligo-debug.keystore \
