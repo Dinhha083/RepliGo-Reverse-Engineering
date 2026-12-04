@@ -43,10 +43,10 @@
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->getHeight()I
     move-result v19
 
-    const/4 v22, 0x0
-    invoke-static {v22, v14}, Ljava/lang/Math;->max(II)I
+    const/4 v1, 0x0
+    invoke-static {v1, v14}, Ljava/lang/Math;->max(II)I
     move-result v14
-    invoke-static {v22, v16}, Ljava/lang/Math;->max(II)I
+    invoke-static {v1, v16}, Ljava/lang/Math;->max(II)I
     move-result v16
     move/from16 v1, v18
     invoke-static {v15, v1}, Ljava/lang/Math;->min(II)I
