@@ -1585,154 +1585,95 @@
 
     .line 5439
     :cond_1
-    # Single tap on a detected graphic/table opens its native zoom-to-block view.
-    # Block type 2 = graphic/image; block type 3 = table.
-    move-object/from16 v0, p0
+    # Only intercept taps while readMode is true (Reflow). Original remains untouched.
+    iget-boolean v0, v13, Lcom/cerience/reader/app/RenderState;->readMode:Z
+    if-eqz v0, :tap_zoom_skip
 
-    iget-object v12, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
-
-    invoke-static {v12}, Lcom/cerience/reader/app/RenderView;->access$0(Lcom/cerience/reader/app/RenderView;)Lcom/cerience/reader/app/RenderState;
-
-    move-result-object v13
-
-    iget-object v14, v13, Lcom/cerience/reader/app/RenderState;->rc:Lcom/cerience/reader/render/RenderContext;
-
-    move-object/from16 v4, p1
-
+    # Resolve the page under the finger using Reflow's page geometry.
     new-instance v15, Lcom/cerience/reader/render/XYPoint;
-
-    invoke-virtual {v4}, Landroid/view/MotionEvent;->getX()F
-
+    invoke-virtual/range {p1 .. p1}, Landroid/view/MotionEvent;->getX()F
     move-result v0
-
     float-to-int v0, v0
-
     invoke-virtual/range {p1 .. p1}, Landroid/view/MotionEvent;->getY()F
-
     move-result v1
-
     float-to-int v1, v1
-
     invoke-direct {v15, v0, v1}, Lcom/cerience/reader/render/XYPoint;-><init>(II)V
-
     invoke-virtual {v14, v15}, Lcom/cerience/reader/render/RenderContext;->getPageFromPoint(Lcom/cerience/reader/render/XYPoint;)I
-
     move-result v2
-
     if-ltz v2, :tap_zoom_skip
 
-    move-object/from16 v0, p0
+    # Convert view coordinates into page-local Reflow coordinates.
+    invoke-virtual {v14, v2}, Lcom/cerience/reader/render/RenderContext;->getDevRect(I)Lcom/cerience/reader/render/XYRect;
+    move-result-object v3
+    iget-object v4, v13, Lcom/cerience/reader/app/RenderState;->scroll:Lcom/cerience/reader/render/XYPoint;
+    iget v5, v4, Lcom/cerience/reader/render/XYPoint;->x:I
+    add-int/2addr v0, v5
+    iget v5, v3, Lcom/cerience/reader/render/XYRect;->x:I
+    sub-int/2addr v0, v5
+    iget v5, v4, Lcom/cerience/reader/render/XYPoint;->y:I
+    add-int/2addr v1, v5
+    iget v5, v3, Lcom/cerience/reader/render/XYRect;->y:I
+    sub-int/2addr v1, v5
 
-    iget-object v12, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
+    # lineLocs stores the displayed Reflow rectangles and each block's index.
+    iget-object v4, v14, Lcom/cerience/reader/render/RenderContext;->lineLocs:Ljava/util/Vector;
+    if-eqz v4, :tap_zoom_skip
+    invoke-virtual {v4}, Ljava/util/Vector;->size()I
+    move-result v5
+    const/4 v6, 0x0
 
-    invoke-virtual {v12, v2, v4}, Lcom/cerience/reader/app/RenderView;->getPagePoint(ILandroid/view/MotionEvent;)Landroid/graphics/Point;
+    :tap_reflow_loop
+    if-ge v6, v5, :tap_zoom_skip
+    invoke-virtual {v4, v6}, Ljava/util/Vector;->elementAt(I)Ljava/lang/Object;
+    move-result-object v7
+    check-cast v7, Lcom/cerience/reader/render/LineLocation;
+    iget v8, v7, Lcom/cerience/reader/render/LineLocation;->type:I
+    const/4 v9, 0x1
+    if-ne v8, v9, :tap_reflow_next
+    iget v8, v7, Lcom/cerience/reader/render/LineLocation;->xBegin:I
+    if-lt v0, v8, :tap_reflow_next
+    iget v8, v7, Lcom/cerience/reader/render/LineLocation;->xEnd:I
+    if-ge v0, v8, :tap_reflow_next
+    iget v8, v7, Lcom/cerience/reader/render/LineLocation;->yBegin:I
+    if-lt v1, v8, :tap_reflow_next
+    iget v8, v7, Lcom/cerience/reader/render/LineLocation;->yEnd:I
+    if-ge v1, v8, :tap_reflow_next
 
-    move-result-object v6
-
-    iget-object v14, v13, Lcom/cerience/reader/app/RenderState;->pdfRender:Lcom/cerience/reader/pdf/CpdfRender;
-
-    const/4 v0, 0x0
-
-    invoke-virtual {v14, v6, v0, v2}, Lcom/cerience/reader/pdf/CpdfRender;->getBlockObjFromPoint(Landroid/graphics/Point;ZI)Lcom/cerience/reader/blocker/BlockObj;
-
-    move-result-object v1
-
-    if-eqz v1, :tap_zoom_skip
-
-    iget v0, v1, Lcom/cerience/reader/blocker/BlockObj;->type:I
-
-    const/4 v3, 0x3
-
-    if-ne v0, v3, :tap_zoom_check_image
-
-    goto :tap_zoom_apply
-
-    :tap_zoom_check_image
-    const/4 v3, 0x2
-
-    if-ne v0, v3, :tap_zoom_skip
-
-    :tap_zoom_apply
-    # Open the selected graphic/table as a cropped, pinch-zoomable image.
-    move-object/from16 v0, p0
-    iget-object v7, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
-    invoke-virtual {v7}, Landroid/view/View;->getContext()Landroid/content/Context;
-    move-result-object v8
-    iget-object v9, v13, Lcom/cerience/reader/app/RenderState;->pdfRender:Lcom/cerience/reader/pdf/CpdfRender;
-    invoke-static {v8, v9, v1, v2}, Lcom/cerience/reader/app/BlockImageViewer;->show(Landroid/content/Context;Lcom/cerience/reader/pdf/CpdfRender;Lcom/cerience/reader/blocker/BlockObj;I)Z
-    move-result v10
-    if-eqz v10, :tap_zoom_fallback
-    const/4 v12, 0x1
-    goto :goto_0
-
-    :tap_zoom_fallback
-    # Build the selected block rectangle and zoom directly. Avoid invoking
-    # onDoubleTap(), whose decompiled body reads an uninitialized v4 register.
-    iget-object v7, v13, Lcom/cerience/reader/app/RenderState;->rc:Lcom/cerience/reader/render/RenderContext;
-
-    iget v8, v7, Lcom/cerience/reader/render/RenderContext;->hUserDPI:I
-
-    div-int/lit8 v8, v8, 0x8
-
-    new-instance v9, Lcom/cerience/reader/render/XYRect;
-
-    iget v10, v1, Lcom/cerience/reader/blocker/BlockObj;->xBegin:I
-
-    sub-int/2addr v10, v8
-
-    iget v11, v1, Lcom/cerience/reader/blocker/BlockObj;->yBegin:I
-
-    sub-int/2addr v11, v8
-
-    iget v12, v1, Lcom/cerience/reader/blocker/BlockObj;->xEnd:I
-
-    iget v14, v1, Lcom/cerience/reader/blocker/BlockObj;->xBegin:I
-
-    sub-int/2addr v12, v14
-
-    mul-int/lit8 v14, v8, 0x2
-
-    add-int/2addr v12, v14
-
-    iget v14, v1, Lcom/cerience/reader/blocker/BlockObj;->yEnd:I
-
-    iget v15, v1, Lcom/cerience/reader/blocker/BlockObj;->yBegin:I
-
-    sub-int/2addr v14, v15
-
-    mul-int/lit8 v15, v8, 0x2
-
-    add-int/2addr v14, v15
-
-    invoke-direct {v9, v10, v11, v12, v14}, Lcom/cerience/reader/render/XYRect;-><init>(IIII)V
-
-    move-object/from16 v0, p0
-
-    iget-object v10, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
-
-    invoke-static {v10, v9}, Lcom/cerience/reader/app/RenderView;->access$9(Lcom/cerience/reader/app/RenderView;Lcom/cerience/reader/render/XYRect;)I
-
-    move-result v10
-
-    move-object/from16 v0, p0
-
-    iget-object v11, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
-
-    invoke-static {v11}, Lcom/cerience/reader/app/RenderView;->access$8(Lcom/cerience/reader/app/RenderView;)I
-
+    # Resolve the selected Reflow block; only graphics (2) and tables (3) open.
+    iget-object v8, v13, Lcom/cerience/reader/app/RenderState;->pdfRender:Lcom/cerience/reader/pdf/CpdfRender;
+    invoke-virtual {v8, v2}, Lcom/cerience/reader/pdf/CpdfRender;->getReflowBlocks(I)Ljava/util/Vector;
+    move-result-object v9
+    if-eqz v9, :tap_zoom_skip
+    iget v10, v7, Lcom/cerience/reader/render/LineLocation;->blockNumber:I
+    invoke-virtual {v9}, Ljava/util/Vector;->size()I
     move-result v11
+    if-lt v10, v11, :tap_reflow_block_index_ok
+    goto :tap_zoom_skip
 
-    if-le v10, v11, :tap_zoom_skip
+    :tap_reflow_block_index_ok
+    invoke-virtual {v9, v10}, Ljava/util/Vector;->elementAt(I)Ljava/lang/Object;
+    move-result-object v11
+    check-cast v11, Lcom/cerience/reader/blocker/ReflowBlockObj;
+    iget v12, v11, Lcom/cerience/reader/blocker/ReflowBlockObj;->type:I
+    const/4 v10, 0x2
+    if-eq v12, v10, :tap_reflow_show
+    const/4 v10, 0x3
+    if-ne v12, v10, :tap_reflow_next
 
+    :tap_reflow_show
     move-object/from16 v0, p0
-
-    iget-object v11, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
-
-    invoke-virtual {v11, v9}, Lcom/cerience/reader/app/RenderView;->performZoom(Lcom/cerience/reader/render/XYRect;)V
-
+    iget-object v10, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
+    invoke-virtual {v10}, Landroid/view/View;->getContext()Landroid/content/Context;
+    move-result-object v10
+    invoke-static {v10, v8, v11, v2}, Lcom/cerience/reader/app/BlockImageViewer;->showReflow(Landroid/content/Context;Lcom/cerience/reader/pdf/CpdfRender;Lcom/cerience/reader/blocker/ReflowBlockObj;I)Z
+    move-result v10
+    if-eqz v10, :tap_zoom_skip
     const/4 v12, 0x1
-
     goto :goto_0
+
+    :tap_reflow_next
+    add-int/lit8 v6, v6, 0x1
+    goto :tap_reflow_loop
 
     :tap_zoom_skip
     move-object/from16 v0, p0
