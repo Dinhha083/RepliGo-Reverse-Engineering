@@ -48,11 +48,11 @@
     move-result v14
     invoke-static {v22, v16}, Ljava/lang/Math;->max(II)I
     move-result v16
-    move/from16 v22, v18
-    invoke-static {v15, v22}, Ljava/lang/Math;->min(II)I
+    move/from16 v1, v18
+    invoke-static {v15, v1}, Ljava/lang/Math;->min(II)I
     move-result v15
-    move/from16 v22, v19
-    invoke-static {v17, v22}, Ljava/lang/Math;->min(II)I
+    move/from16 v1, v19
+    invoke-static {v17, v1}, Ljava/lang/Math;->min(II)I
     move-result v17
 
     sub-int v20, v15, v14
