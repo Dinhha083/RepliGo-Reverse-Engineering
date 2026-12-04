@@ -1,0 +1,53 @@
+name: Smali assemble and APK build
+
+on:
+  push:
+    branches:
+      - table-cell-reflow-work
+    paths:
+      - "AIStudio_RepliGo_Source/apktool/smali/**"
+      - "extracted_project/repligo_429/smali/**"
+      - ".github/workflows/smali-assemble.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project branch
+        uses: actions/checkout@v4
+        with:
+          ref: table-cell-reflow-work
+          fetch-depth: 0
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Get the pinned Apktool binary from main
+        shell: bash
+        run: |
+          git fetch origin main
+          git show origin/main:apktool_3.0.3.jar > apktool_3.0.3.jar
+          test -s apktool_3.0.3.jar
+          java -jar apktool_3.0.3.jar --version
+
+      - name: Assemble complete decoded project
+        shell: bash
+        run: |
+          mkdir -p build
+          java -jar apktool_3.0.3.jar b extracted_project/repligo_429 \
+            --use-aapt2 \
+            -o build/RepliGo-Reader-4.2.9-unsigned.apk
+
+      - name: Publish build output
+        uses: actions/upload-artifact@v4
+        with:
+          name: repligo-reader-4.2.9-unsigned
+          path: build/RepliGo-Reader-4.2.9-unsigned.apk
+          if-no-files-found: error
