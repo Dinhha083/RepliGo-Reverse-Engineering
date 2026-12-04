@@ -1,4 +1,4 @@
-name: Build RepliGo image zoom APK
+name: Build RepliGo Reflow image and table viewer APK
 
 on:
   push:
@@ -40,7 +40,7 @@ jobs:
       - name: Rebuild APK with Apktool
         run: |
           mkdir -p output
-          java -jar apktool_3.0.3.jar b extracted_project/repligo_429 -o output/RepliGo-Reader-4.2.9-image-zoom-unsigned.apk
+          java -jar apktool_3.0.3.jar b extracted_project/repligo_429 -o output/RepliGo-Reader-4.2.9-reflow-image-table-unsigned.apk
 
       - name: Set up Android SDK build tools
         uses: android-actions/setup-android@v3
@@ -59,12 +59,12 @@ jobs:
             -dname "CN=RepliGo Debug,O=RepliGo,C=VN"
           "$BT/zipalign" -f -p 4 \
             output/RepliGo-Reader-4.2.9-image-zoom-unsigned.apk \
-            output/RepliGo-Reader-4.2.9-image-zoom-aligned.apk
+            output/RepliGo-Reader-4.2.9-reflow-image-table-aligned.apk
           "$BT/apksigner" sign \
             --ks output/repligo-debug.keystore \
             --ks-key-alias repligo-debug \
             --ks-pass pass:android --key-pass pass:android \
-            --out output/RepliGo-Reader-4.2.9-image-zoom.apk \
+            --out output/RepliGo-Reader-4.2.9-reflow-image-table.apk \
             output/RepliGo-Reader-4.2.9-image-zoom-aligned.apk
           "$BT/apksigner" verify --verbose --print-certs output/RepliGo-Reader-4.2.9-image-zoom.apk
           sha256sum output/RepliGo-Reader-4.2.9-image-zoom.apk
@@ -72,7 +72,7 @@ jobs:
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
-          name: repligo-image-zoom-apk
+          name: repligo-reflow-image-table-apk
           path: output/RepliGo-Reader-4.2.9-image-zoom.apk
           if-no-files-found: error
           retention-days: 30
