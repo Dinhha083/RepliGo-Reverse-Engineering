@@ -1653,6 +1653,19 @@
     if-ne v0, v3, :tap_zoom_skip
 
     :tap_zoom_apply
+    # Open the selected graphic/table as a cropped, pinch-zoomable image.
+    move-object/from16 v0, p0
+    iget-object v7, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
+    invoke-virtual {v7}, Landroid/view/View;->getContext()Landroid/content/Context;
+    move-result-object v8
+    iget-object v9, v13, Lcom/cerience/reader/app/RenderState;->pdfRender:Lcom/cerience/reader/pdf/CpdfRender;
+    invoke-static {v8, v9, v1, v2}, Lcom/cerience/reader/app/BlockImageViewer;->show(Landroid/content/Context;Lcom/cerience/reader/pdf/CpdfRender;Lcom/cerience/reader/blocker/BlockObj;I)Z
+    move-result v10
+    if-eqz v10, :tap_zoom_fallback
+    const/4 v12, 0x1
+    goto :goto_0
+
+    :tap_zoom_fallback
     # Build the selected block rectangle and zoom directly. Avoid invoking
     # onDoubleTap(), whose decompiled body reads an uninitialized v4 register.
     iget-object v7, v13, Lcom/cerience/reader/app/RenderState;->rc:Lcom/cerience/reader/render/RenderContext;
