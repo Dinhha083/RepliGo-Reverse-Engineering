@@ -3159,11 +3159,11 @@
     move-object/from16 v0, v1
     invoke-interface {v0}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
 
-    move-result-object v1
+    move-result-object v0
 
-    check-cast v1, Lcom/cerience/reader/render/TextObj;
+    check-cast v0, Lcom/cerience/reader/render/TextObj;
 
-    invoke-virtual {v1, v8}, Lcom/cerience/reader/render/TextObj;->render(Lcom/cerience/reader/render/RenderComps;)V
+    invoke-virtual {v0, v8}, Lcom/cerience/reader/render/TextObj;->render(Lcom/cerience/reader/render/RenderComps;)V
 
     goto :table_reflow_text_loop
 
