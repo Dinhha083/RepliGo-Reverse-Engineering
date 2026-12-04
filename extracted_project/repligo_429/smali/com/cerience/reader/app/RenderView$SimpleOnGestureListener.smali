@@ -1585,9 +1585,16 @@
 
     .line 5439
     :cond_1
-    # Only intercept taps while readMode is true (Reflow). Original remains untouched.
+    # Re-fetch and initialize the state/context registers before use.
+    move-object/from16 v0, p0
+    iget-object v13, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
+    invoke-static {v13}, Lcom/cerience/reader/app/RenderView;->access$0(Lcom/cerience/reader/app/RenderView;)Lcom/cerience/reader/app/RenderState;
+    move-result-object v13
+    if-eqz v13, :tap_zoom_skip
     iget-boolean v0, v13, Lcom/cerience/reader/app/RenderState;->readMode:Z
     if-eqz v0, :tap_zoom_skip
+    iget-object v14, v13, Lcom/cerience/reader/app/RenderState;->rc:Lcom/cerience/reader/render/RenderContext;
+    if-eqz v14, :tap_zoom_skip
 
     # Resolve the page under the finger using Reflow's page geometry.
     new-instance v15, Lcom/cerience/reader/render/XYPoint;
@@ -1629,7 +1636,11 @@
     check-cast v7, Lcom/cerience/reader/render/LineLocation;
     iget v8, v7, Lcom/cerience/reader/render/LineLocation;->type:I
     const/4 v9, 0x1
+    if-eq v8, v9, :tap_reflow_type_ok
+    const/4 v9, 0x2
     if-ne v8, v9, :tap_reflow_next
+
+    :tap_reflow_type_ok
     iget v8, v7, Lcom/cerience/reader/render/LineLocation;->xBegin:I
     if-lt v0, v8, :tap_reflow_next
     iget v8, v7, Lcom/cerience/reader/render/LineLocation;->xEnd:I
