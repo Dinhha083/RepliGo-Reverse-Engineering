@@ -111,7 +111,7 @@
 
     float-to-int v13, v13
 
-    invoke-virtual/range {p1 .. p1}, Landroid/view/MotionEvent;->getY()F
+    invoke-virtual {v4}, Landroid/view/MotionEvent;->getY()F
 
     move-result v14
 
@@ -1943,9 +1943,11 @@
 
     iget-object v14, v13, Lcom/cerience/reader/app/RenderState;->rc:Lcom/cerience/reader/render/RenderContext;
 
+    move-object/from16 v4, p1
+
     new-instance v15, Lcom/cerience/reader/render/XYPoint;
 
-    invoke-virtual/range {p1 .. p1}, Landroid/view/MotionEvent;->getX()F
+    invoke-virtual {v4}, Landroid/view/MotionEvent;->getX()F
 
     move-result v0
 
@@ -1969,7 +1971,7 @@
 
     iget-object v12, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
 
-    invoke-virtual {v12, v2, p1}, Lcom/cerience/reader/app/RenderView;->getPagePoint(ILandroid/view/MotionEvent;)Landroid/graphics/Point;
+    invoke-virtual {v12, v2, v4}, Lcom/cerience/reader/app/RenderView;->getPagePoint(ILandroid/view/MotionEvent;)Landroid/graphics/Point;
 
     move-result-object v6
 
@@ -1997,7 +1999,9 @@
     if-ne v0, v3, :tap_zoom_skip
 
     :tap_zoom_apply
-    invoke-virtual/range {p0 .. p1}, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->onDoubleTap(Landroid/view/MotionEvent;)Z
+    move-object/from16 v5, p0
+
+    invoke-virtual {v5, v4}, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->onDoubleTap(Landroid/view/MotionEvent;)Z
 
     move-result v12
 
