@@ -48,11 +48,11 @@
     move-result v14
     invoke-static {v22, v16}, Ljava/lang/Math;->max(II)I
     move-result v16
-    move/from16 v23, v18
-    invoke-static/range {v15 .. v23}, Ljava/lang/Math;->min(II)I
+    move/from16 v22, v18
+    invoke-static {v15, v22}, Ljava/lang/Math;->min(II)I
     move-result v15
-    move/from16 v23, v19
-    invoke-static/range {v17 .. v23}, Ljava/lang/Math;->min(II)I
+    move/from16 v22, v19
+    invoke-static {v17, v22}, Ljava/lang/Math;->min(II)I
     move-result v17
 
     sub-int v20, v15, v14
@@ -67,7 +67,11 @@
     invoke-static {v0, v1, v2, v3, v4}, Landroid/graphics/Bitmap;->createBitmap(Landroid/graphics/Bitmap;IIII)Landroid/graphics/Bitmap;
     move-result-object v0
     :try_end_crop
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_crop .. :try_end_crop} :viewer_crop_done
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_crop .. :try_end_crop} :viewer_crop_error
+    goto :viewer_crop_done
+
+    :viewer_crop_error
+    move-exception v22
 
     :viewer_crop_done
     new-instance v1, Ljava/io/ByteArrayOutputStream;
