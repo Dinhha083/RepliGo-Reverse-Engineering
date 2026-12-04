@@ -376,16 +376,15 @@
     move/from16 v9, p3
     add-int/lit8 v9, v9, -0xa
     if-le v8, v9, :table_word_font
+    if-eqz v3, :table_word_wrap_reset
+    invoke-virtual {v3, v1, v2}, Lcom/cerience/reader/render/TextObj;->finish(II)V
+    invoke-virtual {v5, v3}, Lcom/cerience/reader/blocker/ReflowTextLineObj;->AddTextObj(Lcom/cerience/reader/render/TextObj;)V
+    const/4 v3, 0x0
+    :table_word_wrap_reset
     move/from16 v8, p2
     add-int/lit8 v1, v8, 0xa
     add-int v2, v2, v6
     add-int/lit8 v2, v2, 0x4
-    if-eqz v3, :table_word_new_line
-    invoke-virtual {v3, v1, v2}, Lcom/cerience/reader/render/TextObj;->finish(II)V
-    invoke-virtual {v5, v3}, Lcom/cerience/reader/blocker/ReflowTextLineObj;->AddTextObj(Lcom/cerience/reader/render/TextObj;)V
-    const/4 v3, 0x0
-    :table_word_new_line
-    if-eqz v3, :table_word_font
     :table_word_font
     iget-object v8, v0, Lcom/cerience/reader/blocker/CharObj;->textObj:Lcom/cerience/reader/render/TextObj;
     iget-object v8, v8, Lcom/cerience/reader/render/TextObj;->fontObj:Lcom/cerience/reader/render/FontObj;
@@ -574,8 +573,7 @@
     move v9, v3
     move v10, v4
     move v11, v5
-    move-object/from16 v16, p1
-    invoke-direct/range {p0 .. v16}, Lcom/cerience/reader/blocker/ReflowBlockObj;->addTableWord(Lcom/cerience/reader/blocker/WordObj;IIIILcom/cerience/reader/blocker/TextLineObj;)[I
+    invoke-direct {p0, v0, v2, v3, v7, v15, p1}, Lcom/cerience/reader/blocker/ReflowBlockObj;->addTableWord(Lcom/cerience/reader/blocker/WordObj;IIIILcom/cerience/reader/blocker/TextLineObj;)[I
     move-result-object v17
     const/4 v18, 0x0
     aget v12, v17, v18
