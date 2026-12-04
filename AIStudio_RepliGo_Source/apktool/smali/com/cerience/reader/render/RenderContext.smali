@@ -3149,19 +3149,21 @@
     move-result-object v68
 
     :table_reflow_text_loop
-    invoke-interface {v68}, Ljava/util/Enumeration;->hasMoreElements()Z
+    move-object/from16 v0, v68
+    invoke-interface {v0}, Ljava/util/Enumeration;->hasMoreElements()Z
 
     move-result v2
 
     if-eqz v2, :table_reflow_text_done
 
-    invoke-interface {v68}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
+    move-object/from16 v0, v68
+    invoke-interface {v0}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
 
-    move-result-object v69
+    move-result-object v1
 
-    check-cast v69, Lcom/cerience/reader/render/TextObj;
+    check-cast v1, Lcom/cerience/reader/render/TextObj;
 
-    invoke-virtual {v69, v8}, Lcom/cerience/reader/render/TextObj;->render(Lcom/cerience/reader/render/RenderComps;)V
+    invoke-virtual {v1, v8}, Lcom/cerience/reader/render/TextObj;->render(Lcom/cerience/reader/render/RenderComps;)V
 
     goto :table_reflow_text_loop
 
