@@ -556,7 +556,13 @@ public class RenderContext implements Runnable {
                 Enumeration<Object> en2 = reflowBlock.objs.elements();
                 while (en2.hasMoreElements()) {
                     Object obj = en2.nextElement();
-                    if (obj instanceof TextLineObj) {
+                    if (obj instanceof ReflowTextLineObj) {
+                        ReflowTextLineObj reflowTextLine = (ReflowTextLineObj) obj;
+                        Enumeration<TextObj> textObjects = reflowTextLine.textObjs.elements();
+                        while (textObjects.hasMoreElements()) {
+                            textObjects.nextElement().render(renderComps);
+                        }
+                    } else if (obj instanceof TextLineObj) {
                         TextLineObj textLine = (TextLineObj) obj;
                         TextObj curTextObj = null;
                         for (WordObj word = textLine.firstWord; word != null; word = word.nextWord) {
