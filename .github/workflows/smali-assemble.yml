@@ -42,7 +42,6 @@ jobs:
         run: |
           mkdir -p build
           java -jar apktool_3.0.3.jar b extracted_project/repligo_429 \
-            --use-aapt2 \
             -o build/RepliGo-Reader-4.2.9-unsigned.apk
 
       - name: Publish build output
