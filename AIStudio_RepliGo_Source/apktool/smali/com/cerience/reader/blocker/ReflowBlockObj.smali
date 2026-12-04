@@ -209,6 +209,14 @@
     .param p1, "textLine"    # Lcom/cerience/reader/blocker/TextLineObj;
 
     .prologue
+    # Guard malformed table/reflow scale before any character coordinate division.
+    iget v2, p0, Lcom/cerience/reader/blocker/ReflowBlockObj;->scaleDenominator:I
+    if-lez v2, :cond_scale_ok
+    goto :cond_scale_ready
+    :cond_scale_ok
+    const/4 v2, 0x1
+    iput v2, p0, Lcom/cerience/reader/blocker/ReflowBlockObj;->scaleDenominator:I
+    :cond_scale_ready
     .line 58
     iget-object v1, p1, Lcom/cerience/reader/blocker/TextLineObj;->firstWord:Lcom/cerience/reader/blocker/WordObj;
 
