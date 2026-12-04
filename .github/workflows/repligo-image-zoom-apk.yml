@@ -4,11 +4,6 @@ on:
   push:
     branches:
       - main
-    paths:
-      - "AIStudio_RepliGo_Source/apktool/smali/com/cerience/reader/app/RenderView$SimpleOnGestureListener.smali"
-      - "extracted_project/repligo_429/smali/com/cerience/reader/app/RenderView$SimpleOnGestureListener.smali"
-      - "extracted_project/repligo_429/**"
-      - ".github/workflows/repligo-image-zoom-apk.yml"
   workflow_dispatch:
 
 permissions:
