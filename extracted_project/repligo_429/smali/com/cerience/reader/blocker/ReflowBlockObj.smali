@@ -535,7 +535,13 @@
     move v13, v9
     :table_cells_baseline
     iget v14, v2, Lcom/cerience/reader/blocker/WordObj;->baseline:I
-    invoke-direct {v0, v2, v9, v10, v13, v14}, Lcom/cerience/reader/blocker/ReflowBlockObj;->addTableWord(Lcom/cerience/reader/blocker/WordObj;IIII)[I
+    move-object v3, v0
+    move-object v4, v2
+    move v5, v9
+    move v6, v10
+    move v7, v13
+    move v8, v14
+    invoke-direct/range {v3 .. v8}, Lcom/cerience/reader/blocker/ReflowBlockObj;->addTableWord(Lcom/cerience/reader/blocker/WordObj;IIII)[I
     :table_cells_next
     iget-object v2, v2, Lcom/cerience/reader/blocker/WordObj;->nextWord:Lcom/cerience/reader/blocker/WordObj;
     goto :table_cells_word
