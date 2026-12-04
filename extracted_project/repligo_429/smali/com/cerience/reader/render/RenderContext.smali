@@ -3134,6 +3134,43 @@
     .local v47, "obj":Ljava/lang/Object;
     move-object/from16 v0, v47
 
+    instance-of v2, v0, Lcom/cerience/reader/blocker/ReflowTextLineObj;
+
+    if-eqz v2, :table_reflow_text_not
+
+    move-object/from16 v0, v47
+
+    check-cast v0, Lcom/cerience/reader/blocker/ReflowTextLineObj;
+
+    iget-object v2, v0, Lcom/cerience/reader/blocker/ReflowTextLineObj;->textObjs:Ljava/util/Vector;
+
+    invoke-virtual {v2}, Ljava/util/Vector;->elements()Ljava/util/Enumeration;
+
+    move-result-object v68
+
+    :table_reflow_text_loop
+    invoke-interface {v68}, Ljava/util/Enumeration;->hasMoreElements()Z
+
+    move-result v2
+
+    if-eqz v2, :table_reflow_text_done
+
+    invoke-interface {v68}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
+
+    move-result-object v69
+
+    check-cast v69, Lcom/cerience/reader/render/TextObj;
+
+    invoke-virtual {v69, v8}, Lcom/cerience/reader/render/TextObj;->render(Lcom/cerience/reader/render/RenderComps;)V
+
+    goto :table_reflow_text_loop
+
+    :table_reflow_text_done
+    goto :cond_19
+
+    :table_reflow_text_not
+    move-object/from16 v0, v47
+
     instance-of v2, v0, Lcom/cerience/reader/blocker/TextLineObj;
 
     if-eqz v2, :cond_1c
