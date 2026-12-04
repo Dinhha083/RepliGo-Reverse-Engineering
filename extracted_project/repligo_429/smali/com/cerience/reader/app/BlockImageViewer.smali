@@ -59,8 +59,8 @@
 
     sub-int v20, v15, v14
     sub-int v21, v17, v16
-    if-lez v20, :viewer_crop_done
-    if-lez v21, :viewer_crop_done
+    if-lez v20, :viewer_fail
+    if-lez v21, :viewer_fail
     move v1, v14
     move/from16 v2, v16
     move/from16 v3, v20
@@ -74,6 +74,7 @@
 
     :viewer_crop_error
     move-exception v22
+    goto :viewer_fail
 
     :viewer_crop_done
     new-instance v1, Ljava/io/ByteArrayOutputStream;
@@ -168,8 +169,7 @@
     iget v7, p2, Lcom/cerience/reader/blocker/ReflowBlockObj;->type:I
     const/4 v8, 0x0
     const/4 v9, 0x0
-    invoke-direct/range {v1 .. v9}, Lcom/cerience/reader/blocker/BlockObj;-><init>(IIIIIIIII)V
-    move-object v0, v1
+    invoke-direct/range {v0 .. v9}, Lcom/cerience/reader/blocker/BlockObj;-><init>(IIIIIIIII)V
 
     iget-object v1, p2, Lcom/cerience/reader/blocker/ReflowBlockObj;->objs:Ljava/util/Vector;
     if-eqz v1, :reflow_viewer_fail
