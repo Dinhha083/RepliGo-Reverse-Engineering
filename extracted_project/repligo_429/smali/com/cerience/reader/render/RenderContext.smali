@@ -3146,17 +3146,17 @@
 
     invoke-virtual {v2}, Ljava/util/Vector;->elements()Ljava/util/Enumeration;
 
-    move-result-object v68
+    move-result-object v1
 
     :table_reflow_text_loop
-    move-object/from16 v0, v68
+    move-object/from16 v0, v1
     invoke-interface {v0}, Ljava/util/Enumeration;->hasMoreElements()Z
 
     move-result v2
 
     if-eqz v2, :table_reflow_text_done
 
-    move-object/from16 v0, v68
+    move-object/from16 v0, v1
     invoke-interface {v0}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
 
     move-result-object v1
