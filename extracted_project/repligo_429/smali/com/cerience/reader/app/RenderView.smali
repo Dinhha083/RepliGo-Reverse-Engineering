@@ -23277,131 +23277,116 @@
     return-object v0
 .end method
 
+.method private findReflowGraphicBlockOnPage(ILandroid/graphics/Point;)Lcom/cerience/reader/blocker/ReflowBlockObj;
+    .locals 12
+    .param p1, "pageNum"    # I
+    .param p2, "pagePoint"    # Landroid/graphics/Point;
+
+    # pagePoint is in original PDF coordinates. ReflowBlockObj bounds are
+    # in reflow-layout coordinates, so apply each block's own scale/translation.
+    iget-object v0, p0, Lcom/cerience/reader/app/RenderView;->rs:Lcom/cerience/reader/app/RenderState;
+    if-eqz v0, :reflow_page_none
+    iget-object v1, v0, Lcom/cerience/reader/app/RenderState;->pdfRender:Lcom/cerience/reader/pdf/CpdfRender;
+    if-eqz v1, :reflow_page_none
+    invoke-virtual {v1, p1}, Lcom/cerience/reader/pdf/CpdfRender;->getBlocker(I)Lcom/cerience/reader/blocker/Blocker;
+    move-result-object v2
+    if-eqz v2, :reflow_page_none
+    invoke-virtual {v2}, Lcom/cerience/reader/blocker/Blocker;->getReflowBlocks()Ljava/util/Vector;
+    move-result-object v3
+    if-eqz v3, :reflow_page_none
+    invoke-virtual {v3}, Ljava/util/Vector;->size()I
+    move-result v4
+    const/4 v5, 0x0
+
+    :reflow_page_loop
+    if-ge v5, v4, :reflow_page_none
+    invoke-virtual {v3, v5}, Ljava/util/Vector;->elementAt(I)Ljava/lang/Object;
+    move-result-object v6
+    check-cast v6, Lcom/cerience/reader/blocker/ReflowBlockObj;
+
+    iget v7, v6, Lcom/cerience/reader/blocker/ReflowBlockObj;->type:I
+    const/4 v8, 0x2
+    if-eq v7, v8, :reflow_page_transform
+    const/4 v8, 0x3
+    if-ne v7, v8, :reflow_page_next
+
+    :reflow_page_transform
+    iget v7, v6, Lcom/cerience/reader/blocker/ReflowBlockObj;->scaleDenominator:I
+    if-lez v7, :reflow_page_next
+    iget v8, v6, Lcom/cerience/reader/blocker/ReflowBlockObj;->scaleNumerator:I
+
+    iget v9, p2, Landroid/graphics/Point;->x:I
+    mul-int/2addr v9, v8
+    div-int/2addr v9, v7
+    iget v10, v6, Lcom/cerience/reader/blocker/ReflowBlockObj;->translateX:I
+    add-int/2addr v9, v10
+
+    iget v10, p2, Landroid/graphics/Point;->y:I
+    mul-int/2addr v10, v8
+    div-int/2addr v10, v7
+    iget v11, v6, Lcom/cerience/reader/blocker/ReflowBlockObj;->translateY:I
+    add-int/2addr v10, v11
+
+    iget v11, v6, Lcom/cerience/reader/blocker/ReflowBlockObj;->xBegin:I
+    if-lt v9, v11, :reflow_page_next
+    iget v11, v6, Lcom/cerience/reader/blocker/ReflowBlockObj;->xEnd:I
+    if-gt v9, v11, :reflow_page_next
+    iget v11, v6, Lcom/cerience/reader/blocker/ReflowBlockObj;->yBegin:I
+    if-lt v10, v11, :reflow_page_next
+    iget v11, v6, Lcom/cerience/reader/blocker/ReflowBlockObj;->yEnd:I
+    if-gt v10, v11, :reflow_page_next
+    return-object v6
+
+    :reflow_page_next
+    add-int/lit8 v5, v5, 0x1
+    goto :reflow_page_loop
+
+    :reflow_page_none
+    const/4 v0, 0x0
+    return-object v0
+.end method
+
 .method private findReflowGraphicBlock(Landroid/view/MotionEvent;)Lcom/cerience/reader/blocker/ReflowBlockObj;
-    .locals 14
+    .locals 9
     .param p1, "event"    # Landroid/view/MotionEvent;
 
-    # Hit-test the actual ReflowBlockObj list, not the source BlockObj list.
-    # ReflowBlockObj bounds are the same rectangles used to lay out visible Reflow content.
-    move-object v0, p0
-    iget-object v1, v0, Lcom/cerience/reader/app/RenderView;->rs:Lcom/cerience/reader/app/RenderState;
+    iget-object v0, p0, Lcom/cerience/reader/app/RenderView;->rs:Lcom/cerience/reader/app/RenderState;
+    if-eqz v0, :reflow_hit_none
+    iget-boolean v1, v0, Lcom/cerience/reader/app/RenderState;->readMode:Z
     if-eqz v1, :reflow_hit_none
-    iget-boolean v2, v1, Lcom/cerience/reader/app/RenderState;->readMode:Z
+    iget-object v2, v0, Lcom/cerience/reader/app/RenderState;->rc:Lcom/cerience/reader/render/RenderContext;
     if-eqz v2, :reflow_hit_none
-    iget-object v3, v1, Lcom/cerience/reader/app/RenderState;->pdfRender:Lcom/cerience/reader/pdf/CpdfRender;
-    if-eqz v3, :reflow_hit_none
-    iget-object v4, v1, Lcom/cerience/reader/app/RenderState;->rc:Lcom/cerience/reader/render/RenderContext;
-    if-eqz v4, :reflow_hit_none
 
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
-    move-result v5
+    move-result v3
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getY()F
+    move-result v4
+    new-instance v5, Lcom/cerience/reader/render/XYPoint;
+    float-to-int v6, v3
+    float-to-int v7, v4
+    invoke-direct {v5, v6, v7}, Lcom/cerience/reader/render/XYPoint;-><init>(II)V
+    invoke-virtual {v2, v5}, Lcom/cerience/reader/render/RenderContext;->getPageFromPoint(Lcom/cerience/reader/render/XYPoint;)I
     move-result v6
-    new-instance v7, Lcom/cerience/reader/render/XYPoint;
-    float-to-int v8, v5
-    float-to-int v9, v6
-    invoke-direct {v7, v8, v9}, Lcom/cerience/reader/render/XYPoint;-><init>(II)V
-    invoke-virtual {v4, v7}, Lcom/cerience/reader/render/RenderContext;->getPageFromPoint(Lcom/cerience/reader/render/XYPoint;)I
-    move-result v8
-    if-ltz v8, :reflow_hit_use_current
-    move v9, v8
-    goto :reflow_hit_test_page
-
-    :reflow_hit_use_current
-    iget v9, v1, Lcom/cerience/reader/app/RenderState;->pageNum:I
-
-    :reflow_hit_test_page
-    invoke-virtual {v0, v9, v5, v6}, Lcom/cerience/reader/app/RenderView;->getPagePoint(IFF)Landroid/graphics/Point;
-    move-result-object v10
-    if-eqz v10, :reflow_hit_try_current
-    invoke-virtual {v3, v9}, Lcom/cerience/reader/pdf/CpdfRender;->getBlocker(I)Lcom/cerience/reader/blocker/Blocker;
-    move-result-object v11
-    if-eqz v11, :reflow_hit_try_current
-    invoke-virtual {v11}, Lcom/cerience/reader/blocker/Blocker;->getReflowBlocks()Ljava/util/Vector;
-    move-result-object v12
-    if-eqz v12, :reflow_hit_try_current
-    invoke-virtual {v12}, Ljava/util/Vector;->size()I
-    move-result v13
-    const/4 v7, 0x0
-
-    :reflow_hit_loop
-    if-ge v7, v13, :reflow_hit_try_current
-    invoke-virtual {v12, v7}, Ljava/util/Vector;->elementAt(I)Ljava/lang/Object;
+    if-ltz v6, :reflow_hit_current
+    invoke-virtual {p0, v6, v3, v4}, Lcom/cerience/reader/app/RenderView;->getPagePoint(IFF)Landroid/graphics/Point;
+    move-result-object v7
+    if-eqz v7, :reflow_hit_current
+    invoke-direct {p0, v6, v7}, Lcom/cerience/reader/app/RenderView;->findReflowGraphicBlockOnPage(ILandroid/graphics/Point;)Lcom/cerience/reader/blocker/ReflowBlockObj;
     move-result-object v8
-    check-cast v8, Lcom/cerience/reader/blocker/ReflowBlockObj;
-
-    iget v11, v8, Lcom/cerience/reader/blocker/ReflowBlockObj;->type:I
-    const/4 v4, 0x2
-    if-eq v11, v4, :reflow_hit_check_bounds
-    const/4 v4, 0x3
-    if-ne v11, v4, :reflow_hit_next
-
-    :reflow_hit_check_bounds
-    iget v11, v10, Landroid/graphics/Point;->x:I
-    iget v4, v8, Lcom/cerience/reader/blocker/ReflowBlockObj;->xBegin:I
-    if-lt v11, v4, :reflow_hit_next
-    iget v11, v10, Landroid/graphics/Point;->y:I
-    iget v4, v8, Lcom/cerience/reader/blocker/ReflowBlockObj;->yBegin:I
-    if-lt v11, v4, :reflow_hit_next
-    iget v11, v10, Landroid/graphics/Point;->x:I
-    iget v4, v8, Lcom/cerience/reader/blocker/ReflowBlockObj;->xEnd:I
-    if-gt v11, v4, :reflow_hit_next
-    iget v11, v10, Landroid/graphics/Point;->y:I
-    iget v4, v8, Lcom/cerience/reader/blocker/ReflowBlockObj;->yEnd:I
-    if-gt v11, v4, :reflow_hit_next
-
-    iput v9, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicPage:I
+    if-eqz v8, :reflow_hit_current
+    iput v6, p0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicPage:I
     return-object v8
 
-    :reflow_hit_next
-    add-int/lit8 v7, v7, 0x1
-    goto :reflow_hit_loop
-
-    :reflow_hit_try_current
-    iget v4, v1, Lcom/cerience/reader/app/RenderState;->pageNum:I
-    if-eq v9, v4, :reflow_hit_none
-    move v9, v4
-    invoke-virtual {v0, v9, v5, v6}, Lcom/cerience/reader/app/RenderView;->getPagePoint(IFF)Landroid/graphics/Point;
-    move-result-object v10
-    if-eqz v10, :reflow_hit_none
-    invoke-virtual {v3, v9}, Lcom/cerience/reader/pdf/CpdfRender;->getBlocker(I)Lcom/cerience/reader/blocker/Blocker;
-    move-result-object v11
-    if-eqz v11, :reflow_hit_none
-    invoke-virtual {v11}, Lcom/cerience/reader/blocker/Blocker;->getReflowBlocks()Ljava/util/Vector;
-    move-result-object v12
-    if-eqz v12, :reflow_hit_none
-    invoke-virtual {v12}, Ljava/util/Vector;->size()I
-    move-result v13
-    const/4 v7, 0x0
-
-    :reflow_hit_current_loop
-    if-ge v7, v13, :reflow_hit_none
-    invoke-virtual {v12, v7}, Ljava/util/Vector;->elementAt(I)Ljava/lang/Object;
+    :reflow_hit_current
+    iget v6, v0, Lcom/cerience/reader/app/RenderState;->pageNum:I
+    invoke-virtual {p0, v6, v3, v4}, Lcom/cerience/reader/app/RenderView;->getPagePoint(IFF)Landroid/graphics/Point;
+    move-result-object v7
+    if-eqz v7, :reflow_hit_none
+    invoke-direct {p0, v6, v7}, Lcom/cerience/reader/app/RenderView;->findReflowGraphicBlockOnPage(ILandroid/graphics/Point;)Lcom/cerience/reader/blocker/ReflowBlockObj;
     move-result-object v8
-    check-cast v8, Lcom/cerience/reader/blocker/ReflowBlockObj;
-    iget v11, v8, Lcom/cerience/reader/blocker/ReflowBlockObj;->type:I
-    const/4 v4, 0x2
-    if-eq v11, v4, :reflow_hit_current_bounds
-    const/4 v4, 0x3
-    if-ne v11, v4, :reflow_hit_current_next
-    :reflow_hit_current_bounds
-    iget v11, v10, Landroid/graphics/Point;->x:I
-    iget v4, v8, Lcom/cerience/reader/blocker/ReflowBlockObj;->xBegin:I
-    if-lt v11, v4, :reflow_hit_current_next
-    iget v11, v10, Landroid/graphics/Point;->y:I
-    iget v4, v8, Lcom/cerience/reader/blocker/ReflowBlockObj;->yBegin:I
-    if-lt v11, v4, :reflow_hit_current_next
-    iget v11, v10, Landroid/graphics/Point;->x:I
-    iget v4, v8, Lcom/cerience/reader/blocker/ReflowBlockObj;->xEnd:I
-    if-gt v11, v4, :reflow_hit_current_next
-    iget v11, v10, Landroid/graphics/Point;->y:I
-    iget v4, v8, Lcom/cerience/reader/blocker/ReflowBlockObj;->yEnd:I
-    if-gt v11, v4, :reflow_hit_current_next
-    iput v9, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicPage:I
+    if-eqz v8, :reflow_hit_none
+    iput v6, p0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicPage:I
     return-object v8
-    :reflow_hit_current_next
-    add-int/lit8 v7, v7, 0x1
-    goto :reflow_hit_current_loop
 
     :reflow_hit_none
     const/4 v0, 0x0
