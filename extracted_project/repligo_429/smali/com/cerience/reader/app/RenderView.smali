@@ -23311,21 +23311,12 @@
     if-ne v7, v8, :reflow_page_next
 
     :reflow_page_transform
-    iget v7, v6, Lcom/cerience/reader/blocker/ReflowBlockObj;->scaleDenominator:I
-    if-lez v7, :reflow_page_next
-    iget v8, v6, Lcom/cerience/reader/blocker/ReflowBlockObj;->scaleNumerator:I
-
+    # getPagePoint() already inverted getMatrix(). In readMode getMatrix()
+    # only removes the page origin and scroll offset, so pagePoint is already
+    # in the same Reflow page coordinate space as ReflowBlockObj bounds.
+    # Do NOT apply scaleNumerator/scaleDenominator/translateX/translateY again.
     iget v9, p2, Landroid/graphics/Point;->x:I
-    mul-int/2addr v9, v8
-    div-int/2addr v9, v7
-    iget v10, v6, Lcom/cerience/reader/blocker/ReflowBlockObj;->translateX:I
-    add-int/2addr v9, v10
-
     iget v10, p2, Landroid/graphics/Point;->y:I
-    mul-int/2addr v10, v8
-    div-int/2addr v10, v7
-    iget v11, v6, Lcom/cerience/reader/blocker/ReflowBlockObj;->translateY:I
-    add-int/2addr v10, v11
 
     iget v11, v6, Lcom/cerience/reader/blocker/ReflowBlockObj;->xBegin:I
     if-lt v9, v11, :reflow_page_next
