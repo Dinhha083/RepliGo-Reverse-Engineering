@@ -9,10 +9,12 @@
     .param p2, "block"    # Lcom/cerience/reader/blocker/BlockObj;
     .param p3, "pageNum"    # I
 
+    :viewer_safe_start
+
     move-object/from16 v1, p1
     move-object/from16 v3, p2
     move/from16 v2, p3
-    invoke-virtual {v1, v2}, Lcom/cerience/reader/pdf/CpdfRender;->getPageBitmap(I)Landroid/graphics/Bitmap;
+    invoke-virtual {v1, v2}, Lcom/cerience/reader/pdf/CpdfRender;->getPageBitmapForViewer(I)Landroid/graphics/Bitmap;
     move-result-object v0
     if-eqz v0, :viewer_fail
 
@@ -147,6 +149,13 @@
     return v0
 
     :viewer_fail
+    const/4 v0, 0x0
+    return v0
+:viewer_safe_end
+    .catch Ljava/lang/Throwable; {:viewer_safe_start .. :viewer_safe_end} :viewer_safe_error
+
+    :viewer_safe_error
+    move-exception v0
     const/4 v0, 0x0
     return v0
 .end method
