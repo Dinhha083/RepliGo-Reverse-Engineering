@@ -11906,10 +11906,11 @@
     .line 1275
     .local v0, "blockObj":Lcom/cerience/reader/blocker/BlockObj;
     iget v2, v0, Lcom/cerience/reader/blocker/BlockObj;->type:I
-
     const/4 v3, 0x2
-
+    if-eq v2, v3, :cond_graphic_type
+    const/4 v3, 0x3
     if-ne v2, v3, :cond_0
+    :cond_graphic_type
 
     .line 1276
     if-eqz p2, :cond_2
