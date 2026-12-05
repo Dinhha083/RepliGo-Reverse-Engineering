@@ -189,9 +189,16 @@
 
     :reflow_viewer_path
     instance-of v5, v4, Lcom/cerience/reader/blocker/PathColl;
-    if-eqz v5, :reflow_viewer_loop
+    if-eqz v5, :reflow_viewer_text
     check-cast v4, Lcom/cerience/reader/blocker/PathColl;
     invoke-virtual {v0, v4}, Lcom/cerience/reader/blocker/BlockObj;->AddPathColl(Lcom/cerience/reader/blocker/PathColl;)V
+    goto :reflow_viewer_loop
+
+    :reflow_viewer_text
+    instance-of v5, v4, Lcom/cerience/reader/blocker/TextLineObj;
+    if-eqz v5, :reflow_viewer_loop
+    check-cast v4, Lcom/cerience/reader/blocker/TextLineObj;
+    invoke-virtual {v0, v4}, Lcom/cerience/reader/blocker/BlockObj;->AddTextLine(Lcom/cerience/reader/blocker/TextLineObj;)V
     goto :reflow_viewer_loop
 
     :reflow_viewer_check
