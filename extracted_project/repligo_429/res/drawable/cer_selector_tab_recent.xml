@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<selector
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_selected="true" android:drawable="@drawable/cer_ic_tab_recent_white" />
-    <item android:drawable="@drawable/cer_ic_tab_recent_grey" />
-</selector>
