@@ -23340,9 +23340,9 @@
     const/4 v7, 0x2
     if-eq v6, v7, :find_graphic_found
     const/4 v7, 0x3
-    if-eq v6, v7, :find_graphic_none
+    if-eq v6, v7, :find_graphic_found
 
-    :find_graphic_found
+    :find_graphic_none
     iput v9, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicPage:I
     return-object v11
 
