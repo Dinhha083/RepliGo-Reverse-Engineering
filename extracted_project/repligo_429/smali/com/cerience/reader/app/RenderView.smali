@@ -23456,9 +23456,9 @@
     const/4 v3, 0x1
     if-ne v2, v3, :reflow_graphic_not_up
     move-object/from16 v0, p0
-    iget-object v4, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicBlock:Lcom/cerience/reader/blocker/BlockObj;
+    iget-object v4, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicBlock:Lcom/cerience/reader/blocker/ReflowBlockObj;
     const/4 v5, 0x0
-    iput-object v5, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicBlock:Lcom/cerience/reader/blocker/BlockObj;
+    iput-object v5, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicBlock:Lcom/cerience/reader/blocker/ReflowBlockObj;
     iput-boolean v5, v0, Lcom/cerience/reader/app/RenderView;->reflowGraphicTouchConsumed:Z
     if-eqz v4, :reflow_graphic_consume_return
     iget-object v5, v0, Lcom/cerience/reader/app/RenderView;->rs:Lcom/cerience/reader/app/RenderState;
@@ -23476,7 +23476,7 @@
     if-ne v2, v3, :reflow_graphic_consume_return
     move-object/from16 v0, p0
     const/4 v1, 0x0
-    iput-object v1, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicBlock:Lcom/cerience/reader/blocker/BlockObj;
+    iput-object v1, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicBlock:Lcom/cerience/reader/blocker/ReflowBlockObj;
     iput-boolean v1, v0, Lcom/cerience/reader/app/RenderView;->reflowGraphicTouchConsumed:Z
 
     :reflow_graphic_consume_return
@@ -23490,11 +23490,11 @@
     if-nez v1, :reflow_graphic_continue
     move-object/from16 v0, p0
     move-object/from16 v1, p1
-    invoke-direct {v0, v1}, Lcom/cerience/reader/app/RenderView;->findReflowGraphicBlock(Landroid/view/MotionEvent;)Lcom/cerience/reader/blocker/BlockObj;
+    invoke-direct {v0, v1}, Lcom/cerience/reader/app/RenderView;->findReflowGraphicBlock(Landroid/view/MotionEvent;)Lcom/cerience/reader/blocker/ReflowBlockObj;
     move-result-object v2
     if-eqz v2, :reflow_graphic_continue
     move-object/from16 v0, p0
-    iput-object v2, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicBlock:Lcom/cerience/reader/blocker/BlockObj;
+    iput-object v2, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicBlock:Lcom/cerience/reader/blocker/ReflowBlockObj;
     const/4 v1, 0x1
     iput-boolean v1, v0, Lcom/cerience/reader/app/RenderView;->reflowGraphicTouchConsumed:Z
     const/4 v3, 0x1
