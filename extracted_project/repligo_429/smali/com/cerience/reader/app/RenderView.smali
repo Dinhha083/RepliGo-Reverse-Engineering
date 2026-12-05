@@ -193,7 +193,7 @@
 
 .field private reflowGraphicTouchConsumed:Z
 
-.field private pendingReflowGraphicBlock:Lcom/cerience/reader/blocker/BlockObj;
+.field private pendingReflowGraphicBlock:Lcom/cerience/reader/blocker/ReflowBlockObj;
 
 .field private pendingReflowGraphicPage:I
 
@@ -23277,7 +23277,7 @@
     return-object v0
 .end method
 
-.method private findReflowGraphicBlock(Landroid/view/MotionEvent;)Lcom/cerience/reader/blocker/BlockObj;
+.method private findReflowGraphicBlock(Landroid/view/MotionEvent;)Lcom/cerience/reader/blocker/ReflowBlockObj;
     .locals 16
     .param p1, "event"    # Landroid/view/MotionEvent;
 
@@ -23309,48 +23309,45 @@
     move-result-object v9
     if-eqz v9, :find_graphic_none
 
-    invoke-virtual {v3, v8}, Lcom/cerience/reader/pdf/CpdfRender;->getBlocker(I)Lcom/cerience/reader/blocker/Blocker;
+    invoke-virtual {v3, v8}, Lcom/cerience/reader/pdf/CpdfRender;->getReflowBlocks(I)Ljava/util/Vector;
     move-result-object v10
     if-eqz v10, :find_graphic_none
-    invoke-virtual {v10}, Lcom/cerience/reader/blocker/Blocker;->getBlocks()Ljava/util/Vector;
-    move-result-object v11
-    if-eqz v11, :find_graphic_none
-    invoke-virtual {v11}, Ljava/util/Vector;->size()I
-    move-result v12
-    const/4 v13, 0x0
+    invoke-virtual {v10}, Ljava/util/Vector;->size()I
+    move-result v11
+    const/4 v12, 0x0
 
     :find_graphic_loop
-    if-ge v13, v12, :find_graphic_none
-    invoke-virtual {v11, v13}, Ljava/util/Vector;->elementAt(I)Ljava/lang/Object;
-    move-result-object v14
-    check-cast v14, Lcom/cerience/reader/blocker/BlockObj;
-    iget v15, v14, Lcom/cerience/reader/blocker/BlockObj;->type:I
-    const/4 v5, 0x2
-    if-eq v15, v5, :find_graphic_check_bounds
-    const/4 v5, 0x3
-    if-ne v15, v5, :find_graphic_next
+    if-ge v12, v11, :find_graphic_none
+    invoke-virtual {v10, v12}, Ljava/util/Vector;->elementAt(I)Ljava/lang/Object;
+    move-result-object v13
+    check-cast v13, Lcom/cerience/reader/blocker/ReflowBlockObj;
+    iget v14, v13, Lcom/cerience/reader/blocker/ReflowBlockObj;->type:I
+    const/4 v15, 0x2
+    if-eq v14, v15, :find_graphic_check_bounds
+    const/4 v15, 0x3
+    if-ne v14, v15, :find_graphic_next
 
     :find_graphic_check_bounds
     iget v5, v9, Landroid/graphics/Point;->x:I
-    iget v15, v14, Lcom/cerience/reader/blocker/BlockObj;->reflowXBegin:I
-    if-le v5, v15, :find_graphic_next
+    iget v14, v13, Lcom/cerience/reader/blocker/ReflowBlockObj;->xBegin:I
+    if-lt v5, v14, :find_graphic_next
     iget v5, v9, Landroid/graphics/Point;->x:I
-    iget v15, v14, Lcom/cerience/reader/blocker/BlockObj;->reflowXEnd:I
-    if-ge v5, v15, :find_graphic_next
+    iget v14, v13, Lcom/cerience/reader/blocker/ReflowBlockObj;->xEnd:I
+    if-ge v5, v14, :find_graphic_next
     iget v6, v9, Landroid/graphics/Point;->y:I
-    iget v15, v14, Lcom/cerience/reader/blocker/BlockObj;->reflowYBegin:I
-    if-le v6, v15, :find_graphic_next
+    iget v14, v13, Lcom/cerience/reader/blocker/ReflowBlockObj;->yBegin:I
+    if-lt v6, v14, :find_graphic_next
     iget v6, v9, Landroid/graphics/Point;->y:I
-    iget v15, v14, Lcom/cerience/reader/blocker/BlockObj;->reflowYEnd:I
-    if-ge v6, v15, :find_graphic_next
+    iget v14, v13, Lcom/cerience/reader/blocker/ReflowBlockObj;->yEnd:I
+    if-ge v6, v14, :find_graphic_next
 
     move-object/from16 v0, p0
     iput v8, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicPage:I
-    move-object v0, v14
+    move-object v0, v13
     return-object v0
 
     :find_graphic_next
-    add-int/lit8 v13, v13, 0x1
+    add-int/lit8 v12, v12, 0x1
     goto :find_graphic_loop
 
     :find_graphic_none
@@ -23396,7 +23393,7 @@
 
     .line 2611
     :cond_1
-    # Consume graphic taps before ObjectSelector sees ACTION_DOWN.
+    # Consume Reflow image/table taps before ObjectSelector can select text.
     move-object/from16 v0, p0
     iget-boolean v1, v0, Lcom/cerience/reader/app/RenderView;->reflowGraphicTouchConsumed:Z
     if-eqz v1, :reflow_graphic_check_down
@@ -23406,9 +23403,9 @@
     const/4 v3, 0x1
     if-ne v2, v3, :reflow_graphic_not_up
     move-object/from16 v0, p0
-    iget-object v4, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicBlock:Lcom/cerience/reader/blocker/BlockObj;
+    iget-object v4, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicBlock:Lcom/cerience/reader/blocker/ReflowBlockObj;
     const/4 v5, 0x0
-    iput-object v5, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicBlock:Lcom/cerience/reader/blocker/BlockObj;
+    iput-object v5, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicBlock:Lcom/cerience/reader/blocker/ReflowBlockObj;
     iput-boolean v5, v0, Lcom/cerience/reader/app/RenderView;->reflowGraphicTouchConsumed:Z
     if-eqz v4, :reflow_graphic_consume_return
     iget-object v5, v0, Lcom/cerience/reader/app/RenderView;->rs:Lcom/cerience/reader/app/RenderState;
@@ -23417,11 +23414,7 @@
     if-eqz v6, :reflow_graphic_consume_return
     iget-object v7, v0, Lcom/cerience/reader/app/RenderView;->ctx:Landroid/content/Context;
     iget v8, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicPage:I
-    move-object v9, v7
-    move-object v10, v6
-    move-object v11, v4
-    move v12, v8
-    invoke-static/range {v9 .. v12}, Lcom/cerience/reader/app/BlockImageViewer;->show(Landroid/content/Context;Lcom/cerience/reader/pdf/CpdfRender;Lcom/cerience/reader/blocker/BlockObj;I)Z
+    invoke-static {v7, v6, v4, v8}, Lcom/cerience/reader/app/BlockImageViewer;->showReflow(Landroid/content/Context;Lcom/cerience/reader/pdf/CpdfRender;Lcom/cerience/reader/blocker/ReflowBlockObj;I)Z
     move-result v3
     goto :reflow_graphic_consume_return
 
@@ -23430,7 +23423,7 @@
     if-ne v2, v3, :reflow_graphic_consume_return
     move-object/from16 v0, p0
     const/4 v1, 0x0
-    iput-object v1, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicBlock:Lcom/cerience/reader/blocker/BlockObj;
+    iput-object v1, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicBlock:Lcom/cerience/reader/blocker/ReflowBlockObj;
     iput-boolean v1, v0, Lcom/cerience/reader/app/RenderView;->reflowGraphicTouchConsumed:Z
 
     :reflow_graphic_consume_return
@@ -23444,11 +23437,11 @@
     if-nez v1, :reflow_graphic_continue
     move-object/from16 v0, p0
     move-object/from16 v1, p1
-    invoke-direct {v0, v1}, Lcom/cerience/reader/app/RenderView;->findReflowGraphicBlock(Landroid/view/MotionEvent;)Lcom/cerience/reader/blocker/BlockObj;
+    invoke-direct {v0, v1}, Lcom/cerience/reader/app/RenderView;->findReflowGraphicBlock(Landroid/view/MotionEvent;)Lcom/cerience/reader/blocker/ReflowBlockObj;
     move-result-object v2
     if-eqz v2, :reflow_graphic_continue
     move-object/from16 v0, p0
-    iput-object v2, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicBlock:Lcom/cerience/reader/blocker/BlockObj;
+    iput-object v2, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicBlock:Lcom/cerience/reader/blocker/ReflowBlockObj;
     const/4 v1, 0x1
     iput-boolean v1, v0, Lcom/cerience/reader/app/RenderView;->reflowGraphicTouchConsumed:Z
     const/4 v3, 0x1
