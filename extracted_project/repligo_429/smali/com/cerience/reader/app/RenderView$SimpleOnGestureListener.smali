@@ -1600,11 +1600,13 @@
     # v16/v17 remain integer coordinates; v0/v1 are only short-lived copies.
     new-instance v9, Lcom/cerience/reader/render/XYPoint;
     invoke-virtual/range {p1 .. p1}, Landroid/view/MotionEvent;->getX()F
-    move-result v16
-    float-to-int v16, v16
+    move-result v0
+    float-to-int v0, v0
+    move/16 v16, v0
     invoke-virtual/range {p1 .. p1}, Landroid/view/MotionEvent;->getY()F
-    move-result v17
-    float-to-int v17, v17
+    move-result v1
+    float-to-int v1, v1
+    move/16 v17, v1
     move/from16 v0, v16
     move/from16 v1, v17
     invoke-direct {v9, v0, v1}, Lcom/cerience/reader/render/XYPoint;-><init>(II)V
