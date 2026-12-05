@@ -4648,6 +4648,77 @@
     goto :goto_0
 .end method
 
+.method public getPageBitmapForViewer(I)Landroid/graphics/Bitmap;
+    .locals 8
+    .param p1, "pageNumA"    # I
+
+    :try_start_viewer_bitmap
+    invoke-virtual {p0, p1}, Lcom/cerience/reader/pdf/CpdfRender;->getPageBitmap(I)Landroid/graphics/Bitmap;
+    move-result-object v0
+    if-eqz v0, :viewer_bitmap_check_cache
+    goto :viewer_bitmap_done
+
+    :viewer_bitmap_check_cache
+    iget-object v1, p0, Lcom/cerience/reader/pdf/CpdfRender;->pageCache:Lcom/cerience/reader/pdf/CpdfRender$PageCache;
+    if-eqz v1, :viewer_bitmap_null
+    invoke-virtual {v1, p1}, Lcom/cerience/reader/pdf/CpdfRender$PageCache;->getObjs(I)Ljava/util/Vector;
+    move-result-object v2
+    if-nez v2, :viewer_bitmap_have_objs
+
+    # The blocker may remain available after the display-object cache was evicted.
+    # Recreate the page objects with the last active render DPI before rasterizing.
+    iget-object v3, p0, Lcom/cerience/reader/pdf/CpdfRender;->pageLoadInfo:Lcom/cerience/reader/pdf/CpdfRender$PageLoadInfo;
+    if-eqz v3, :viewer_bitmap_null
+    iget v4, v3, Lcom/cerience/reader/pdf/CpdfRender$PageLoadInfo;->hUserDPI:I
+    iget v5, v3, Lcom/cerience/reader/pdf/CpdfRender$PageLoadInfo;->vUserDPI:I
+    if-lez v4, :viewer_bitmap_null
+    if-lez v5, :viewer_bitmap_null
+    invoke-direct {p0, p1, v4, v5}, Lcom/cerience/reader/pdf/CpdfRender;->loadPageObjs(III)V
+    iget-object v1, p0, Lcom/cerience/reader/pdf/CpdfRender;->pageCache:Lcom/cerience/reader/pdf/CpdfRender$PageCache;
+    if-eqz v1, :viewer_bitmap_null
+    invoke-virtual {v1, p1}, Lcom/cerience/reader/pdf/CpdfRender$PageCache;->getObjs(I)Ljava/util/Vector;
+    move-result-object v2
+    if-eqz v2, :viewer_bitmap_null
+
+    :viewer_bitmap_have_objs
+    invoke-virtual {v1, p1}, Lcom/cerience/reader/pdf/CpdfRender$PageCache;->getPageWidth(I)I
+    move-result v3
+    invoke-virtual {v1, p1}, Lcom/cerience/reader/pdf/CpdfRender$PageCache;->getPageHeight(I)I
+    move-result v4
+    if-lez v3, :viewer_bitmap_null
+    if-lez v4, :viewer_bitmap_null
+
+    # Render a temporary preview at the same configured scale used by getPageBitmap().
+    new-instance v5, Lcom/cerience/reader/render/PageBitmapObj;
+    invoke-direct {v5}, Lcom/cerience/reader/render/PageBitmapObj;-><init>()V
+    iget v6, p0, Lcom/cerience/reader/pdf/CpdfRender;->previewBitmapSize:I
+    if-lez v6, :viewer_bitmap_default_size
+    goto :viewer_bitmap_size_ready
+    :viewer_bitmap_default_size
+    const v6, 0x100000
+    :viewer_bitmap_size_ready
+    iget-object v7, p0, Lcom/cerience/reader/pdf/CpdfRender;->colorMode:Lcom/cerience/reader/render/ColorMode;
+    invoke-virtual {v5, p1, v6, v3, v4, v7}, Lcom/cerience/reader/render/PageBitmapObj;->adjustBitmapSize(IIIILcom/cerience/reader/render/ColorMode;)V
+    invoke-virtual {v5, v2}, Lcom/cerience/reader/render/PageBitmapObj;->render(Ljava/util/Vector;)V
+    invoke-virtual {v5}, Lcom/cerience/reader/render/PageBitmapObj;->getPageBitmap()Landroid/graphics/Bitmap;
+    move-result-object v0
+    goto :viewer_bitmap_done
+
+    :viewer_bitmap_null
+    const/4 v0, 0x0
+
+    :viewer_bitmap_done
+    :try_end_viewer_bitmap
+    return-object v0
+
+    :viewer_bitmap_error
+    move-exception v0
+    const/4 v0, 0x0
+    return-object v0
+
+    .catch Ljava/lang/Throwable; {:try_start_viewer_bitmap .. :try_end_viewer_bitmap} :viewer_bitmap_error
+.end method
+
 .method public getPageBitmapObj()Lcom/cerience/reader/render/PageBitmapObj;
     .locals 1
 
