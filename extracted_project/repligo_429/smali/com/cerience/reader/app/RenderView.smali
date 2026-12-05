@@ -23281,7 +23281,8 @@
     .locals 12
     .param p1, "event"    # Landroid/view/MotionEvent;
 
-    # Use RepliGo's native Blocker hit-test, which checks BlockObj.reflowX/Y bounds.
+    # Hit-test in Reflow coordinates. getPagePoint() uses the Reflow translation
+    # matrix, while getPageFromPoint() can return -1 at page margins/scroll edges.
     move-object v0, p0
     iget-object v1, v0, Lcom/cerience/reader/app/RenderView;->rs:Lcom/cerience/reader/app/RenderState;
     if-eqz v1, :find_graphic_none
@@ -23292,6 +23293,7 @@
     iget-object v4, v1, Lcom/cerience/reader/app/RenderState;->pdfRender:Lcom/cerience/reader/pdf/CpdfRender;
     if-eqz v4, :find_graphic_none
 
+    # Prefer the page under the finger, but fall back to the current Reflow page.
     move-object v5, p1
     invoke-virtual {v5}, Landroid/view/MotionEvent;->getX()F
     move-result v6
@@ -23303,22 +23305,42 @@
     invoke-direct {v8, v6, v7}, Lcom/cerience/reader/render/XYPoint;-><init>(II)V
     invoke-virtual {v3, v8}, Lcom/cerience/reader/render/RenderContext;->getPageFromPoint(Lcom/cerience/reader/render/XYPoint;)I
     move-result v9
-    if-ltz v9, :find_graphic_none
+    if-ltz v9, :find_graphic_use_current
 
+    # Try the page identified by RenderContext.
     invoke-virtual {v0, v9, v5}, Lcom/cerience/reader/app/RenderView;->getPagePoint(ILandroid/view/MotionEvent;)Landroid/graphics/Point;
     move-result-object v10
-    if-eqz v10, :find_graphic_none
-
+    if-eqz v10, :find_graphic_try_current
+    const/4 v2, 0x1
     invoke-virtual {v4, v10, v2, v9}, Lcom/cerience/reader/pdf/CpdfRender;->getBlockObjFromPoint(Landroid/graphics/Point;ZI)Lcom/cerience/reader/blocker/BlockObj;
     move-result-object v11
-    if-eqz v11, :find_graphic_none
-
+    if-eqz v11, :find_graphic_try_current
     iget v6, v11, Lcom/cerience/reader/blocker/BlockObj;->type:I
     const/4 v7, 0x2
     if-eq v6, v7, :find_graphic_found
     const/4 v7, 0x3
     if-eq v6, v7, :find_graphic_found
-    goto :find_graphic_none
+
+    :find_graphic_try_current
+    iget v9, v1, Lcom/cerience/reader/app/RenderState;->pageNum:I
+    goto :find_graphic_test_current
+
+    :find_graphic_use_current
+    iget v9, v1, Lcom/cerience/reader/app/RenderState;->pageNum:I
+
+    :find_graphic_test_current
+    invoke-virtual {v0, v9, v5}, Lcom/cerience/reader/app/RenderView;->getPagePoint(ILandroid/view/MotionEvent;)Landroid/graphics/Point;
+    move-result-object v10
+    if-eqz v10, :find_graphic_none
+    const/4 v2, 0x1
+    invoke-virtual {v4, v10, v2, v9}, Lcom/cerience/reader/pdf/CpdfRender;->getBlockObjFromPoint(Landroid/graphics/Point;ZI)Lcom/cerience/reader/blocker/BlockObj;
+    move-result-object v11
+    if-eqz v11, :find_graphic_none
+    iget v6, v11, Lcom/cerience/reader/blocker/BlockObj;->type:I
+    const/4 v7, 0x2
+    if-eq v6, v7, :find_graphic_found
+    const/4 v7, 0x3
+    if-eq v6, v7, :find_graphic_none
 
     :find_graphic_found
     iput v9, v0, Lcom/cerience/reader/app/RenderView;->pendingReflowGraphicPage:I
