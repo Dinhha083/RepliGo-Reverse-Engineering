@@ -23427,7 +23427,7 @@
     if-nez v1, :reflow_graphic_continue
     move-object/from16 v0, p0
     move-object/from16 v1, p1
-    invoke-direct {v0, v1}, Lcom/cerience/reader/app/RenderView;->findReflowGraphicBlock(Landroid/view/MotionEvent;)Lcom/cerience/reader/blocker/ReflowBlockObj;
+    invoke-direct {v0, v1}, Lcom/cerience/reader/app/RenderView;->findReflowGraphicBlock(Landroid/view/MotionEvent;)Lcom/cerience/reader/blocker/BlockObj;
     move-result-object v2
     if-eqz v2, :reflow_graphic_continue
     move-object/from16 v0, p0
