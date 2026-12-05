@@ -23454,7 +23454,6 @@
     goto/16 :goto_0
 
     :reflow_graphic_continue
-nue
     :cond_1
     move-object/from16 v0, p0
 
