@@ -1536,7 +1536,7 @@
 .end method
 
 .method public onSingleTapConfirmed(Landroid/view/MotionEvent;)Z
-    .locals 17
+    .locals 16
     .param p1, "e"    # Landroid/view/MotionEvent;
 
     .prologue
@@ -1656,13 +1656,13 @@
     if-ge v1, v9, :tap_reflow_next
 
     move-object/from16 v0, p0
-    iget-object v16, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
-    invoke-virtual/range {v16 .. v16}, Landroid/view/View;->getContext()Landroid/content/Context;
-    move-result-object v16
-    move-object v9, v16
+    iget-object v15, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
+    invoke-virtual {v15}, Landroid/view/View;->getContext()Landroid/content/Context;
+    move-result-object v15
+    move-object v9, v15
     invoke-static {v9, v4, v8, v2}, Lcom/cerience/reader/app/BlockImageViewer;->showReflow(Landroid/content/Context;Lcom/cerience/reader/pdf/CpdfRender;Lcom/cerience/reader/blocker/ReflowBlockObj;I)Z
-    move-result v16
-    if-eqz v16, :tap_reflow_next
+    move-result v15
+    if-eqz v15, :tap_reflow_next
     const/4 v12, 0x1
     goto :goto_0
 
@@ -1671,6 +1671,7 @@
     goto :tap_reflow_loop
 
     :tap_zoom_skip
+    const/4 v15, 0x0
     move-object/from16 v0, p0
 
     iget-boolean v12, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->singleTapUpHandledEvent:Z
