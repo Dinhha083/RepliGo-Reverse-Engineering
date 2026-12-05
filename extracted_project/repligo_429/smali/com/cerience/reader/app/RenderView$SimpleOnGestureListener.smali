@@ -1585,97 +1585,87 @@
 
     .line 5439
     :cond_1
-    # Re-fetch and initialize the state/context registers before use.
+    # Reflow hit testing must use RenderView's inverse page matrix.
+    # MotionEvent coordinates are view coordinates, while ReflowBlockObj
+    # bounds are page-local Reflow coordinates.
     move-object/from16 v0, p0
-    iget-object v13, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
-    invoke-static {v13}, Lcom/cerience/reader/app/RenderView;->access$0(Lcom/cerience/reader/app/RenderView;)Lcom/cerience/reader/app/RenderState;
+    iget-object v12, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
+    invoke-virtual {v12}, Lcom/cerience/reader/app/RenderView;->getRenderState()Lcom/cerience/reader/app/RenderState;
     move-result-object v13
     if-eqz v13, :tap_zoom_skip
     iget-boolean v0, v13, Lcom/cerience/reader/app/RenderState;->readMode:Z
     if-eqz v0, :tap_zoom_skip
     iget-object v14, v13, Lcom/cerience/reader/app/RenderState;->rc:Lcom/cerience/reader/render/RenderContext;
     if-eqz v14, :tap_zoom_skip
+    iget-object v15, v13, Lcom/cerience/reader/app/RenderState;->pdfRender:Lcom/cerience/reader/pdf/CpdfRender;
+    if-eqz v15, :tap_zoom_skip
 
-    # Resolve the page under the finger using dedicated integer registers.
-    # v16/v17 remain integer coordinates; v0/v1 are only short-lived copies.
-    new-instance v9, Lcom/cerience/reader/render/XYPoint;
-    invoke-virtual/range {p1 .. p1}, Landroid/view/MotionEvent;->getX()F
+    # Resolve page under the finger.
+    move-object/from16 v1, p1
+    invoke-virtual {v1}, Landroid/view/MotionEvent;->getX()F
     move-result v0
     float-to-int v0, v0
-    move/16 v16, v0
-    invoke-virtual/range {p1 .. p1}, Landroid/view/MotionEvent;->getY()F
-    move-result v1
-    float-to-int v1, v1
-    move/16 v17, v1
-    move/from16 v0, v16
-    move/from16 v1, v17
-    invoke-direct {v9, v0, v1}, Lcom/cerience/reader/render/XYPoint;-><init>(II)V
-    invoke-virtual {v14, v9}, Lcom/cerience/reader/render/RenderContext;->getPageFromPoint(Lcom/cerience/reader/render/XYPoint;)I
+    invoke-virtual {v1}, Landroid/view/MotionEvent;->getY()F
+    move-result v2
+    float-to-int v2, v2
+    new-instance v4, Lcom/cerience/reader/render/XYPoint;
+    invoke-direct {v4, v0, v2}, Lcom/cerience/reader/render/XYPoint;-><init>(II)V
+    invoke-virtual {v14, v4}, Lcom/cerience/reader/render/RenderContext;->getPageFromPoint(Lcom/cerience/reader/render/XYPoint;)I
     move-result v2
     if-ltz v2, :tap_zoom_skip
 
-    # Convert view coordinates into page-local Reflow coordinates.
-    invoke-virtual {v14, v2}, Lcom/cerience/reader/render/RenderContext;->getDevRect(I)Lcom/cerience/reader/render/XYRect;
-    move-result-object v3
-    iget-object v4, v13, Lcom/cerience/reader/app/RenderState;->scroll:Lcom/cerience/reader/render/XYPoint;
-    iget v5, v4, Lcom/cerience/reader/render/XYPoint;->x:I
-    add-int v16, v16, v5
-    iget v5, v3, Lcom/cerience/reader/render/XYRect;->x:I
-    sub-int v16, v16, v5
-    iget v5, v4, Lcom/cerience/reader/render/XYPoint;->y:I
-    add-int v17, v17, v5
-    iget v5, v3, Lcom/cerience/reader/render/XYRect;->y:I
-    sub-int v17, v17, v5
+    # Convert the tap to page-local coordinates using the same matrix
+    # used by rendering and by the native Reflow hit-test.
+    invoke-virtual {v12, v2, v1}, Lcom/cerience/reader/app/RenderView;->getPagePoint(ILandroid/view/MotionEvent;)Landroid/graphics/Point;
+    move-result-object v6
+    if-eqz v6, :tap_zoom_skip
 
-    # Hit-test the actual ReflowBlockObj bounds. lineLocs is only a
-    # transient rendering index and may be absent/stale during page changes.
-    iget-object v4, v13, Lcom/cerience/reader/app/RenderState;->pdfRender:Lcom/cerience/reader/pdf/CpdfRender;
-    invoke-virtual {v4, v2}, Lcom/cerience/reader/pdf/CpdfRender;->getReflowBlocks(I)Ljava/util/Vector;
+    # Search all Reflow blocks. Do not use getBlockObjFromPoint here:
+    # a surrounding text block can mask an overlapping image/table block.
+    invoke-virtual {v15, v2}, Lcom/cerience/reader/pdf/CpdfRender;->getReflowBlocks(I)Ljava/util/Vector;
     move-result-object v5
     if-eqz v5, :tap_zoom_skip
     invoke-virtual {v5}, Ljava/util/Vector;->size()I
-    move-result v6
-    const/4 v7, 0x0
+    move-result v7
+    const/4 v8, 0x0
+    iget v0, v6, Landroid/graphics/Point;->x:I
+    iget v1, v6, Landroid/graphics/Point;->y:I
 
     :tap_reflow_loop
-    if-ge v7, v6, :tap_zoom_skip
-    invoke-virtual {v5, v7}, Ljava/util/Vector;->elementAt(I)Ljava/lang/Object;
-    move-result-object v8
-    check-cast v8, Lcom/cerience/reader/blocker/ReflowBlockObj;
+    if-ge v8, v7, :tap_zoom_skip
+    invoke-virtual {v5, v8}, Ljava/util/Vector;->elementAt(I)Ljava/lang/Object;
+    move-result-object v9
+    check-cast v9, Lcom/cerience/reader/blocker/ReflowBlockObj;
 
-    # ReflowBlockObj types: 2 = image/graphic, 3 = table.
-    iget v9, v8, Lcom/cerience/reader/blocker/ReflowBlockObj;->type:I
-    const/4 v10, 0x2
-    if-eq v9, v10, :tap_reflow_bounds
-    const/4 v10, 0x3
-    if-ne v9, v10, :tap_reflow_next
+    # Only graphic/image (2) and table (3) blocks are actionable.
+    iget v10, v9, Lcom/cerience/reader/blocker/ReflowBlockObj;->type:I
+    const/4 v11, 0x2
+    if-eq v10, v11, :tap_reflow_bounds
+    const/4 v11, 0x3
+    if-ne v10, v11, :tap_reflow_next
 
     :tap_reflow_bounds
-    iget v9, v8, Lcom/cerience/reader/blocker/ReflowBlockObj;->xBegin:I
-    move/from16 v0, v16
-    if-lt v0, v9, :tap_reflow_next
-    iget v9, v8, Lcom/cerience/reader/blocker/ReflowBlockObj;->xEnd:I
-    move/from16 v0, v16
-    if-ge v0, v9, :tap_reflow_next
-    iget v9, v8, Lcom/cerience/reader/blocker/ReflowBlockObj;->yBegin:I
-    move/from16 v1, v17
-    if-lt v1, v9, :tap_reflow_next
-    iget v9, v8, Lcom/cerience/reader/blocker/ReflowBlockObj;->yEnd:I
-    move/from16 v1, v17
-    if-ge v1, v9, :tap_reflow_next
+    iget v10, v9, Lcom/cerience/reader/blocker/ReflowBlockObj;->xBegin:I
+    if-lt v0, v10, :tap_reflow_next
+    iget v10, v9, Lcom/cerience/reader/blocker/ReflowBlockObj;->xEnd:I
+    if-ge v0, v10, :tap_reflow_next
+    iget v10, v9, Lcom/cerience/reader/blocker/ReflowBlockObj;->yBegin:I
+    if-lt v1, v10, :tap_reflow_next
+    iget v10, v9, Lcom/cerience/reader/blocker/ReflowBlockObj;->yEnd:I
+    if-ge v1, v10, :tap_reflow_next
 
     move-object/from16 v11, p0
-    iget-object v9, v11, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
-    invoke-virtual {v9}, Landroid/view/View;->getContext()Landroid/content/Context;
-    move-result-object v9
-    invoke-static {v9, v4, v8, v2}, Lcom/cerience/reader/app/BlockImageViewer;->showReflow(Landroid/content/Context;Lcom/cerience/reader/pdf/CpdfRender;Lcom/cerience/reader/blocker/ReflowBlockObj;I)Z
+    iget-object v11, v11, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
+    invoke-virtual {v11}, Landroid/view/View;->getContext()Landroid/content/Context;
+    move-result-object v11
+    invoke-static {v11, v15, v9, v2}, Lcom/cerience/reader/app/BlockImageViewer;->showReflow(Landroid/content/Context;Lcom/cerience/reader/pdf/CpdfRender;Lcom/cerience/reader/blocker/ReflowBlockObj;I)Z
     move-result v10
     if-eqz v10, :tap_reflow_next
     const/4 v12, 0x1
     goto :goto_0
 
     :tap_reflow_next
-    add-int/lit8 v7, v7, 0x1
+    add-int/lit8 v8, v8, 0x1
     goto :tap_reflow_loop
 
     :tap_zoom_skip
