@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="3.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:id="@id/cer_status_bar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentBottom="true">
+        <View android:id="@id/cer_status_sep" android:background="#ff33b5e5" android:layout_width="match_parent" android:layout_height="1.0dp" />
+        <TextView android:textSize="@dimen/cer_text_size_medium" android:textColor="#ffffffff" android:ellipsize="start" android:gravity="center" android:id="@id/cer_status_label" android:padding="2.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <GridView android:gravity="center" android:id="@id/cer_grid" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:layout_marginBottom="8.0dp" android:horizontalSpacing="8.0dp" android:verticalSpacing="12.0dp" android:stretchMode="columnWidth" android:numColumns="auto_fit" android:layout_above="@id/cer_status_bar" android:layout_alignParentTop="true" />
+    <ListView android:gravity="center" android:id="@id/cer_list_with_icons" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:layout_marginBottom="8.0dp" android:cacheColorHint="@android:color/transparent" android:horizontalSpacing="8.0dp" android:verticalSpacing="12.0dp" android:stretchMode="columnWidth" android:numColumns="auto_fit" android:layout_above="@id/cer_status_bar" android:layout_alignParentTop="true" />
+    <TextView android:gravity="center" android:id="@android:id/empty" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/cer_no_files" />
+</RelativeLayout>

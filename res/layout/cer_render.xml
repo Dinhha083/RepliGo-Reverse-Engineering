@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.cerience.reader.app.RenderView android:id="@id/cer_render_view" android:background="@null" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.cerience.reader.app.Toolbar android:id="@id/cer_toolbar" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentRight="true" android:layout_centerVertical="true" />
+    <com.cerience.reader.app.OverlayBars android:id="@id/cer_overlay_bars" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+</RelativeLayout>

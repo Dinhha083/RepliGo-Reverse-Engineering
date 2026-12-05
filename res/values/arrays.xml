@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="cer_pref_cache_size_entries">
+        <item>25 MB</item>
+        <item>50 MB</item>
+        <item>100 MB</item>
+        <item>250 MB</item>
+        <item>500 MB</item>
+    </string-array>
+    <string-array name="cer_pref_cache_size_values">
+        <item>26214400</item>
+        <item>52428800</item>
+        <item>104857600</item>
+        <item>262144000</item>
+        <item>524288000</item>
+    </string-array>
+    <string-array name="cer_pref_commenting_tools_entries">
+        <item>Display on right side</item>
+        <item>Display on left side</item>
+        <item>Do not display</item>
+    </string-array>
+    <string-array name="cer_pref_commenting_tools_values">
+        <item>right</item>
+        <item>left</item>
+        <item>hidden</item>
+    </string-array>
+    <string-array name="cer_pref_page_nav_entries">
+        <item>Continuous</item>
+        <item>Horizontal</item>
+        <item>Vertical</item>
+    </string-array>
+    <string-array name="cer_pref_page_nav_values">
+        <item>cont</item>
+        <item>horz</item>
+        <item>vert</item>
+    </string-array>
+</resources>

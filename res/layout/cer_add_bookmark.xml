@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="@dimen/cer_text_size_medium" android:gravity="left|center" android:id="@id/cer_name_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12.0dp" android:layout_marginTop="6.0dp" android:layout_marginRight="4.0dp" android:layout_marginBottom="6.0dp" android:text="@string/cer_name_label" android:maxLines="1" />
+    <EditText android:textSize="@dimen/cer_text_size_medium" android:gravity="left|center" android:id="@id/cer_name_edit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dp" android:layout_marginTop="6.0dp" android:layout_marginRight="12.0dp" android:layout_marginBottom="6.0dp" android:maxLines="1" android:minEms="4" android:scrollHorizontally="true" android:capitalize="sentences" android:autoText="false" android:imeOptions="actionNone" />
+</LinearLayout>

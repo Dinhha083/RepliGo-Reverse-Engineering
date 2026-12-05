@@ -1,0 +1,167 @@
+.class public Lcom/google/api/client/json/GenericJson;
+.super Lcom/google/api/client/util/GenericData;
+.source "GenericJson.java"
+
+# interfaces
+.implements Ljava/lang/Cloneable;
+
+
+# instance fields
+.field private jsonFactory:Lcom/google/api/client/json/JsonFactory;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    .prologue
+    .line 40
+    invoke-direct {p0}, Lcom/google/api/client/util/GenericData;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public clone()Lcom/google/api/client/json/GenericJson;
+    .locals 1
+
+    .prologue
+    .line 95
+    invoke-super {p0}, Lcom/google/api/client/util/GenericData;->clone()Lcom/google/api/client/util/GenericData;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/google/api/client/json/GenericJson;
+
+    return-object v0
+.end method
+
+.method public bridge synthetic clone()Lcom/google/api/client/util/GenericData;
+    .locals 1
+
+    .prologue
+    .line 40
+    invoke-virtual {p0}, Lcom/google/api/client/json/GenericJson;->clone()Lcom/google/api/client/json/GenericJson;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public bridge synthetic clone()Ljava/lang/Object;
+    .locals 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/CloneNotSupportedException;
+        }
+    .end annotation
+
+    .prologue
+    .line 40
+    invoke-virtual {p0}, Lcom/google/api/client/json/GenericJson;->clone()Lcom/google/api/client/json/GenericJson;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public final getFactory()Lcom/google/api/client/json/JsonFactory;
+    .locals 1
+
+    .prologue
+    .line 51
+    iget-object v0, p0, Lcom/google/api/client/json/GenericJson;->jsonFactory:Lcom/google/api/client/json/JsonFactory;
+
+    return-object v0
+.end method
+
+.method public final setFactory(Lcom/google/api/client/json/JsonFactory;)V
+    .locals 0
+    .param p1, "factory"    # Lcom/google/api/client/json/JsonFactory;
+
+    .prologue
+    .line 60
+    iput-object p1, p0, Lcom/google/api/client/json/GenericJson;->jsonFactory:Lcom/google/api/client/json/JsonFactory;
+
+    .line 61
+    return-void
+.end method
+
+.method public toPrettyString()Ljava/lang/String;
+    .locals 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    .prologue
+    .line 87
+    iget-object v0, p0, Lcom/google/api/client/json/GenericJson;->jsonFactory:Lcom/google/api/client/json/JsonFactory;
+
+    if-eqz v0, :cond_0
+
+    .line 88
+    iget-object v0, p0, Lcom/google/api/client/json/GenericJson;->jsonFactory:Lcom/google/api/client/json/JsonFactory;
+
+    invoke-virtual {v0, p0}, Lcom/google/api/client/json/JsonFactory;->toPrettyString(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 90
+    :goto_0
+    return-object v0
+
+    :cond_0
+    invoke-super {p0}, Lcom/google/api/client/util/GenericData;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_0
+.end method
+
+.method public toString()Ljava/lang/String;
+    .locals 2
+
+    .prologue
+    .line 65
+    iget-object v1, p0, Lcom/google/api/client/json/GenericJson;->jsonFactory:Lcom/google/api/client/json/JsonFactory;
+
+    if-eqz v1, :cond_0
+
+    .line 67
+    :try_start_0
+    iget-object v1, p0, Lcom/google/api/client/json/GenericJson;->jsonFactory:Lcom/google/api/client/json/JsonFactory;
+
+    invoke-virtual {v1, p0}, Lcom/google/api/client/json/JsonFactory;->toString(Ljava/lang/Object;)Ljava/lang/String;
+    :try_end_0
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+
+    move-result-object v1
+
+    .line 72
+    :goto_0
+    return-object v1
+
+    .line 68
+    :catch_0
+    move-exception v0
+
+    .line 69
+    .local v0, "e":Ljava/io/IOException;
+    invoke-static {v0}, Lcom/google/common/base/Throwables;->propagate(Ljava/lang/Throwable;)Ljava/lang/RuntimeException;
+
+    move-result-object v1
+
+    throw v1
+
+    .line 72
+    .end local v0    # "e":Ljava/io/IOException;
+    :cond_0
+    invoke-super {p0}, Lcom/google/api/client/util/GenericData;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    goto :goto_0
+.end method
