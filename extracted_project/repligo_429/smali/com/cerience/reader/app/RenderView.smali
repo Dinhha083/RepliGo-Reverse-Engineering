@@ -23312,7 +23312,7 @@
     move-result-object v10
     if-eqz v10, :find_graphic_try_current
     const/4 v2, 0x1
-    invoke-virtual {v4, v10, v2, v9}, Lcom/cerience/reader/pdf/CpdfRender;->getBlockObjFromPoint(Landroid/graphics/Point;ZI)Lcom/cerience/reader/blocker/BlockObj;
+    invoke-virtual {v4, v10, v2, v9}, Lcom/cerience/reader/pdf/CpdfRender;->getImageBlockObjFromPoint(Landroid/graphics/Point;ZI)Lcom/cerience/reader/blocker/BlockObj;
     move-result-object v11
     if-eqz v11, :find_graphic_try_current
     iget v6, v11, Lcom/cerience/reader/blocker/BlockObj;->type:I
@@ -23333,7 +23333,7 @@
     move-result-object v10
     if-eqz v10, :find_graphic_none
     const/4 v2, 0x1
-    invoke-virtual {v4, v10, v2, v9}, Lcom/cerience/reader/pdf/CpdfRender;->getBlockObjFromPoint(Landroid/graphics/Point;ZI)Lcom/cerience/reader/blocker/BlockObj;
+    invoke-virtual {v4, v10, v2, v9}, Lcom/cerience/reader/pdf/CpdfRender;->getImageBlockObjFromPoint(Landroid/graphics/Point;ZI)Lcom/cerience/reader/blocker/BlockObj;
     move-result-object v11
     if-eqz v11, :find_graphic_none
     iget v6, v11, Lcom/cerience/reader/blocker/BlockObj;->type:I
