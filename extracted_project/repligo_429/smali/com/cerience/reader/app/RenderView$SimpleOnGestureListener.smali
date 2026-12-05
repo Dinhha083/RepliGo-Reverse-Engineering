@@ -1659,7 +1659,8 @@
     iget-object v16, v0, Lcom/cerience/reader/app/RenderView$SimpleOnGestureListener;->this$0:Lcom/cerience/reader/app/RenderView;
     invoke-virtual/range {v16 .. v16}, Landroid/view/View;->getContext()Landroid/content/Context;
     move-result-object v16
-    invoke-static {v16, v4, v8, v2}, Lcom/cerience/reader/app/BlockImageViewer;->showReflow(Landroid/content/Context;Lcom/cerience/reader/pdf/CpdfRender;Lcom/cerience/reader/blocker/ReflowBlockObj;I)Z
+    move-object v9, v16
+    invoke-static {v9, v4, v8, v2}, Lcom/cerience/reader/app/BlockImageViewer;->showReflow(Landroid/content/Context;Lcom/cerience/reader/pdf/CpdfRender;Lcom/cerience/reader/blocker/ReflowBlockObj;I)Z
     move-result v16
     if-eqz v16, :tap_reflow_next
     const/4 v12, 0x1
