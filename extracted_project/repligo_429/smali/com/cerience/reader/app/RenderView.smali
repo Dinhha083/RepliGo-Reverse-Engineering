@@ -23395,6 +23395,7 @@
     return v3
 
     .line 2611
+    :cond_1
     # Consume graphic taps before ObjectSelector sees ACTION_DOWN.
     move-object/from16 v0, p0
     iget-boolean v1, v0, Lcom/cerience/reader/app/RenderView;->reflowGraphicTouchConsumed:Z
@@ -23454,7 +23455,7 @@
     goto/16 :goto_0
 
     :reflow_graphic_continue
-    :cond_1
+
     move-object/from16 v0, p0
 
     iget-boolean v3, v0, Lcom/cerience/reader/app/RenderView;->pageTurnActive:Z
