@@ -1597,15 +1597,15 @@
     if-eqz v14, :tap_zoom_skip
 
     # Resolve the page under the finger using Reflow's page geometry.
-    new-instance v15, Lcom/cerience/reader/render/XYPoint;
+    new-instance v11, Lcom/cerience/reader/render/XYPoint;
     invoke-virtual/range {p1 .. p1}, Landroid/view/MotionEvent;->getX()F
     move-result v0
     float-to-int v0, v0
     invoke-virtual/range {p1 .. p1}, Landroid/view/MotionEvent;->getY()F
     move-result v1
     float-to-int v1, v1
-    invoke-direct {v15, v0, v1}, Lcom/cerience/reader/render/XYPoint;-><init>(II)V
-    invoke-virtual {v14, v15}, Lcom/cerience/reader/render/RenderContext;->getPageFromPoint(Lcom/cerience/reader/render/XYPoint;)I
+    invoke-direct {v11, v0, v1}, Lcom/cerience/reader/render/XYPoint;-><init>(II)V
+    invoke-virtual {v14, v11}, Lcom/cerience/reader/render/RenderContext;->getPageFromPoint(Lcom/cerience/reader/render/XYPoint;)I
     move-result v2
     if-ltz v2, :tap_zoom_skip
 
